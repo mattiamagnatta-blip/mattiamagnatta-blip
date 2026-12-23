@@ -1,0 +1,172 @@
+{
+  "demo": true,
+  "design": "corner",
+  "name": "The Placeholder Café",
+  "trade": "Café",
+  "businessType": "CafeOrCoffeeShop",
+  "phone": "(555) 555-0167",
+  "email": "hello@placeholder-cafe.example",
+  "address": {
+    "street": "1 Placeholder Plaza",
+    "city": "Exampleville",
+    "region": "CA",
+    "postalCode": "00000",
+    "country": "US"
+  },
+  "mapLink": "https://www.google.com/maps",
+  "hours": {
+    "monday": "6:30-15:00",
+    "tuesday": "6:30-15:00",
+    "wednesday": "6:30-15:00",
+    "thursday": "6:30-15:00",
+    "friday": "6:30-15:00",
+    "saturday": "7:30-16:00",
+    "sunday": "7:30-14:00"
+  },
+  "colors": {
+    "brand": "#5a1f3b",
+    "accent": "#f4b6c4"
+  },
+  "hero": {
+    "headline": "Good coffee, warm pastry, open early",
+    "text": "Espresso and fresh baking on Placeholder Plaza, from 6:30 on weekdays.",
+    "photo": {
+      "file": "pastry-stand.jpg",
+      "alt": "Croissants and scones piled on a white cake stand",
+      "credit": {
+        "name": "Sidney SL Lam",
+        "url": "https://www.flickr.com/photos/24329615@N07/16432886156",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0/"
+      }
+    }
+  },
+  "labels": {
+    "services": "Menu"
+  },
+  "services": [
+    {
+      "group": "Coffee",
+      "name": "Espresso",
+      "price": "$3.25"
+    },
+    {
+      "group": "Coffee",
+      "name": "Cappuccino",
+      "price": "$4.50"
+    },
+    {
+      "group": "Coffee",
+      "name": "Latte",
+      "price": "$4.75",
+      "description": "Whole, oat or almond milk"
+    },
+    {
+      "group": "Coffee",
+      "name": "Drip coffee",
+      "price": "$3.00",
+      "description": "Refills $1"
+    },
+    {
+      "group": "Coffee",
+      "name": "Iced coffee",
+      "price": "$4.00"
+    },
+    {
+      "group": "From the oven",
+      "name": "Butter croissant",
+      "price": "$4.00"
+    },
+    {
+      "group": "From the oven",
+      "name": "Pain au chocolat",
+      "price": "$4.50"
+    },
+    {
+      "group": "From the oven",
+      "name": "Cinnamon roll",
+      "price": "$4.75",
+      "description": "Weekends only"
+    },
+    {
+      "group": "From the oven",
+      "name": "Fruit scone",
+      "price": "$3.75"
+    },
+    {
+      "group": "From the oven",
+      "name": "Breakfast sandwich",
+      "price": "$8.50",
+      "description": "Egg and cheddar on a croissant"
+    }
+  ],
+  "about": {
+    "heading": "Every café has a story. This one is a placeholder.",
+    "paragraphs": [
+      "There is no Placeholder Café. On a real site, this is where the owner says how the place began, where the beans come from and who bakes the bread."
+    ],
+    "photo": {
+      "file": "dining-room.jpg",
+      "alt": "Wooden tables in a rustic dining room",
+      "credit": {
+        "name": "hoskeebo",
+        "url": "https://www.flickr.com/photos/hoskeebo/3792990794",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0/"
+      }
+    }
+  },
+  "gallery": [
+    {
+      "file": "espresso-pour.jpg",
+      "alt": "Two espressos pouring into white cups",
+      "credit": {
+        "name": "Ayolt de Roos",
+        "url": "https://www.flickr.com/photos/ayoltderoos/9110815638",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0/"
+      }
+    },
+    {
+      "file": "croissants.jpg",
+      "alt": "Three croissants on a white plate",
+      "credit": {
+        "name": "Dennis Wong",
+        "url": "https://www.flickr.com/photos/denniswong/3772652300",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0/"
+      }
+    },
+    {
+      "file": "cinnamon-rolls.jpg",
+      "alt": "Pan of cinnamon rolls ready to bake",
+      "credit": {
+        "name": "syvwlch",
+        "url": "https://www.flickr.com/photos/27164521@N00/11571995725",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0/"
+      }
+    },
+    {
+      "file": "pain-au-chocolat.jpg",
+      "alt": "Pastries on a linen cloth with tongs",
+      "credit": {
+        "name": "ewheeling",
+        "url": "https://www.flickr.com/photos/ewheeling/3969765463",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0/"
+      }
+    },
+    {
+      "file": "espresso-machine.jpg",
+      "alt": "Two-group espresso machine",
+      "credit": {
+        "name": "Katie Lips",
+        "url": "https://www.flickr.com/photos/katielips/524575632",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0/"
+      }
+    }
+  ],
+  "reviews": []
+}

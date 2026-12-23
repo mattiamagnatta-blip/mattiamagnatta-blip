@@ -1,0 +1,54 @@
+{
+  "draft": true,
+  "name": "Mattia Magnatta Web Design",
+  "url": "https://example.com",
+  "email": "",
+  "phone": "",
+  "area": "",
+  "about": "",
+  "form": {
+    "accessKey": ""
+  },
+  "pricing": [
+    {
+      "name": "Build",
+      "price": "$___",
+      "unit": "one time",
+      "summary": "Your site, designed, written with you and put online.",
+      "includes": [
+        "One of the four designs, in your colors",
+        "Your services, prices, hours, photos and map link",
+        "Contact form that goes to your email",
+        "Set up so Google can read your name, hours and area",
+        "Two rounds of changes before launch"
+      ]
+    },
+    {
+      "name": "Care",
+      "price": "$___",
+      "unit": "per month",
+      "summary": "Optional. I keep it running and make your changes.",
+      "includes": [
+        "Hosting looked after for you",
+        "Small updates such as hours, prices and photos",
+        "Changes made within ___ business days",
+        "Cancel any time and keep your site"
+      ]
+    }
+  ],
+  "pricingNote": "Your domain name (yourshop.com) is registered in your name and billed to you by the registrar, usually once a year.",
+  "examples": [
+    {
+      "client": "sample-and-sons",
+      "summary": "Barbershop. Big type, prices up front."
+    },
+    {
+      "client": "example-acres",
+      "summary": "Landscaper. Photos first, easy to ask for an estimate."
+    },
+    {
+      "client": "placeholder-cafe",
+      "summary": "Café. The menu, the hours and the door."
+    }
+  ]
+}

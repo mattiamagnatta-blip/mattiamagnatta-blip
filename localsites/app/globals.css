@@ -1,0 +1,64 @@
+@import 'tailwindcss';
+
+@theme inline {
+  --color-brand: var(--brand);
+  --color-on-brand: var(--on-brand);
+  --color-brand-text: var(--brand-text);
+  --color-accent: var(--accent);
+  --color-on-accent: var(--on-accent);
+  --color-accent-on-brand: var(--accent-on-brand);
+  --color-bg: var(--bg);
+  --color-soft: var(--soft);
+  --color-line: var(--line);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --font-shoulders: 'Big Shoulders Display Variable', 'Arial Narrow', sans-serif;
+  --font-archivo: 'Archivo Variable', Arial, sans-serif;
+  --font-bricolage: 'Bricolage Grotesque Variable', Arial, sans-serif;
+  --font-figtree: 'Figtree Variable', Arial, sans-serif;
+  --font-young: 'Young Serif', Georgia, serif;
+  --font-karla: 'Karla Variable', Arial, sans-serif;
+  --font-hanken: 'Hanken Grotesk Variable', Arial, sans-serif;
+}
+
+@layer base {
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  section[id] { scroll-margin-top: 3.5rem; }
+  h1, h2, h3 { text-wrap: balance; overflow-wrap: break-word; }
+  p { text-wrap: pretty; }
+  :focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, ::before, ::after { transition: none !important; animation: none !important; }
+  }
+}
+
+@layer components {
+  .field {
+    width: 100%;
+    min-height: 3rem;
+    padding: 0.7rem 0.9rem;
+    font: inherit;
+    font-size: 1rem; /* under 16px, iPhones zoom in when the field is tapped */
+    color: var(--ink);
+    background: #fff;
+    border: 1.5px solid color-mix(in srgb, var(--ink) 55%, #fff);
+    border-radius: var(--field-radius, 0);
+  }
+  .field:focus-visible { outline: 3px solid var(--brand); outline-offset: 1px; }
+
+  /* marquee: barber-pole style stripe */
+  .stripe {
+    background: repeating-linear-gradient(-45deg, var(--accent) 0 14px, #fff 14px 28px, var(--stripe-3, var(--brand)) 28px 42px, #fff 42px 56px);
+  }
+  /* corner: scalloped shop awning */
+  .awning {
+    --w: clamp(44px, 9vw, 72px);
+    height: calc(var(--w) * 1.35);
+    background: repeating-linear-gradient(90deg, var(--brand) 0 var(--w), var(--accent) var(--w) calc(2 * var(--w)));
+    background-position: 0 0;
+    mask:
+      linear-gradient(#000 0 0) top / 100% calc(100% - var(--w) / 2) no-repeat,
+      radial-gradient(circle at 50% 0, #000 calc(var(--w) / 2 - 0.5px), transparent calc(var(--w) / 2)) 0 100% / var(--w) calc(var(--w) / 2) repeat-x;
+  }
+}

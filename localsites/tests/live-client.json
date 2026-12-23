@@ -1,0 +1,70 @@
+{
+  "demo": false,
+  "design": "sitework",
+  "name": "Test Fixture Builders",
+  "trade": "General contractor",
+  "businessType": "GeneralContractor",
+  "phone": "(212) 736-5000",
+  "address": {
+    "street": "100 Sample Street",
+    "city": "Exampleville",
+    "region": "CA",
+    "postalCode": "00000",
+    "country": "US"
+  },
+  "mapLink": "https://www.google.com/maps",
+  "hours": {
+    "monday": "closed",
+    "tuesday": "9:00-18:00",
+    "wednesday": "9:00-18:00",
+    "thursday": "9:00-18:00",
+    "friday": "9:00-19:00",
+    "saturday": "8:00-12:00, 13:00-16:00",
+    "sunday": "appointment"
+  },
+  "colors": {},
+  "hero": {
+    "headline": "Kitchens, decks and additions"
+  },
+  "labels": {},
+  "services": [
+    {
+      "name": "Kitchens"
+    },
+    {
+      "name": "Decks",
+      "description": "Wood or composite."
+    },
+    {
+      "name": "Additions with a very long service name to test wrapping",
+      "price": "By quote"
+    }
+  ],
+  "about": {
+    "heading": "About this fixture",
+    "paragraphs": [
+      "Used by the automated tests only. </script><b>not html</b>"
+    ]
+  },
+  "gallery": [],
+  "reviews": [
+    {
+      "quote": "Test text, not a real review.",
+      "name": "Test Person",
+      "source": "automated test"
+    },
+    {
+      "quote": "Second test text, not a real review.",
+      "name": "Test Person Two",
+      "source": "automated test",
+      "url": "https://localsites-test.invalid/r"
+    }
+  ],
+  "url": "https://localsites-test.invalid",
+  "social": {
+    "instagram": "https://www.instagram.com/localsites-test-fixture"
+  },
+  "form": {
+    "accessKey": "00000000-0000-4000-8000-000000000000"
+  }
+}

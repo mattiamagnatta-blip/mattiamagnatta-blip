@@ -1,0 +1,152 @@
+{
+  "demo": true,
+  "design": "canopy",
+  "name": "Example Acres Landscaping",
+  "trade": "Landscaper",
+  "businessType": "HomeAndConstructionBusiness",
+  "phone": "(555) 555-0118",
+  "email": "hello@example-acres.example",
+  "address": {
+    "city": "Exampleville",
+    "region": "CA",
+    "country": "US"
+  },
+  "serviceArea": [
+    "Exampleville",
+    "Sampleton",
+    "Port Placeholder"
+  ],
+  "mapLink": "https://www.google.com/maps",
+  "hours": {
+    "monday": "7:00-17:00",
+    "tuesday": "7:00-17:00",
+    "wednesday": "7:00-17:00",
+    "thursday": "7:00-17:00",
+    "friday": "7:00-17:00",
+    "saturday": "8:00-12:00",
+    "sunday": "closed"
+  },
+  "colors": {
+    "brand": "#1f5a34",
+    "accent": "#f2c230"
+  },
+  "hero": {
+    "headline": "A yard you’ll want to be in",
+    "text": "Lawn care, planting and stonework for homes in and around Exampleville.",
+    "photo": {
+      "file": "round-hedge.jpg",
+      "alt": "Round clipped hedge and a fountain in front of climbing roses",
+      "credit": {
+        "name": "Maxwell Hamilton",
+        "url": "https://www.flickr.com/photos/mualphachi/4704136107",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0/"
+      }
+    }
+  },
+  "labels": {
+    "services": "What we do",
+    "gallery": "Yards and gardens"
+  },
+  "services": [
+    {
+      "name": "Lawn care",
+      "price": "From $45 a visit",
+      "description": "Mowing, edging and cleanup, weekly or every other week.",
+      "photo": {
+        "file": "shade-tree.jpg",
+        "alt": "Lawn curving around a bench and a shade tree",
+        "credit": {
+          "name": "Justin Henry",
+          "url": "https://www.flickr.com/photos/zappowbang/158899734",
+          "license": "CC BY 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0/"
+        }
+      }
+    },
+    {
+      "name": "Planting and beds",
+      "price": "Free estimate",
+      "description": "New beds, seasonal color and mulch, matched to your light and soil.",
+      "photo": {
+        "file": "flower-border.jpg",
+        "alt": "Red and yellow flower border beside a front walk",
+        "credit": {
+          "name": "Ken Mist",
+          "url": "https://www.flickr.com/photos/eyeno/351618903",
+          "license": "CC BY 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0/"
+        }
+      }
+    },
+    {
+      "name": "Patios and paths",
+      "price": "Free estimate",
+      "description": "Flagstone and paver patios, garden paths and low walls.",
+      "photo": {
+        "file": "stone-pond.jpg",
+        "alt": "Flagstone path beside a planted pond",
+        "credit": {
+          "name": "MoToMo",
+          "url": "https://www.flickr.com/photos/90155419@N00/2549226783",
+          "license": "CC BY 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0/"
+        }
+      }
+    },
+    {
+      "name": "Hedge and shrub trimming",
+      "price": "From $90",
+      "description": "Clean lines, and every clipping hauled away."
+    }
+  ],
+  "about": {
+    "heading": "This crew is fictional. The layout isn’t.",
+    "paragraphs": [
+      "Example Acres is an invented business. A real landscaper would use this space to say who runs the crew, where they work and what a first visit is like."
+    ],
+    "photo": {
+      "file": "pergola.jpg",
+      "alt": "Dog resting under a flower-covered pergola",
+      "credit": {
+        "name": "Jitze Couperus",
+        "url": "https://www.flickr.com/photos/jitze1942/8638797741",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0/"
+      }
+    }
+  },
+  "gallery": [
+    {
+      "file": "clipped-hedge.jpg",
+      "alt": "Low hedge between a lawn and yellow foliage",
+      "credit": {
+        "name": "Iwan Gabovitch",
+        "url": "https://www.flickr.com/photos/qubodup/14578368073",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0/"
+      }
+    },
+    {
+      "file": "stone-pond.jpg",
+      "alt": "Flagstone path beside a planted pond",
+      "credit": {
+        "name": "MoToMo",
+        "url": "https://www.flickr.com/photos/90155419@N00/2549226783",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0/"
+      }
+    },
+    {
+      "file": "flower-border.jpg",
+      "alt": "Red and yellow flower border beside a front walk",
+      "credit": {
+        "name": "Ken Mist",
+        "url": "https://www.flickr.com/photos/eyeno/351618903",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0/"
+      }
+    }
+  ],
+  "reviews": []
+}

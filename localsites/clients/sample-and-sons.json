@@ -1,0 +1,140 @@
+{
+  "demo": true,
+  "design": "marquee",
+  "name": "Sample & Sons Barbershop",
+  "trade": "Barbershop",
+  "businessType": "HairSalon",
+  "phone": "(555) 555-0142",
+  "email": "hello@sample-and-sons.example",
+  "address": {
+    "street": "100 Sample Street",
+    "city": "Exampleville",
+    "region": "CA",
+    "postalCode": "00000",
+    "country": "US"
+  },
+  "mapLink": "https://www.google.com/maps",
+  "hours": {
+    "monday": "closed",
+    "tuesday": "9:00-18:00",
+    "wednesday": "9:00-18:00",
+    "thursday": "9:00-18:00",
+    "friday": "9:00-19:00",
+    "saturday": "8:00-16:00",
+    "sunday": "closed"
+  },
+  "hoursNote": "Walk-ins welcome. Call ahead on Saturdays.",
+  "colors": {
+    "brand": "#17264f",
+    "accent": "#d3352f"
+  },
+  "hero": {
+    "headline": "Sharp cuts. Close shaves.",
+    "text": "Haircuts, fades and straight-razor shaves on Sample Street in Exampleville.",
+    "photo": {
+      "file": "safety-razor-blue.jpg",
+      "alt": "Brass safety razor on a blue background",
+      "credit": {
+        "name": "Alan Swartz",
+        "url": "https://www.flickr.com/photos/apswartz/2882324270",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0/"
+      }
+    }
+  },
+  "labels": {
+    "services": "Prices"
+  },
+  "services": [
+    {
+      "name": "Haircut",
+      "price": "$30",
+      "description": "Clippers or scissors, finished with a neck shave."
+    },
+    {
+      "name": "Skin fade",
+      "price": "$38",
+      "description": "Blended down to the skin."
+    },
+    {
+      "name": "Beard trim",
+      "price": "$20",
+      "description": "Shaped, lined and oiled."
+    },
+    {
+      "name": "Hot towel shave",
+      "price": "$40",
+      "description": "Two passes with a straight razor."
+    },
+    {
+      "name": "Kids’ cut",
+      "price": "$22",
+      "description": "Ages 12 and under."
+    },
+    {
+      "name": "Cut and beard",
+      "price": "$45",
+      "description": "Both, in one visit."
+    }
+  ],
+  "about": {
+    "heading": "A made-up shop with a real design",
+    "paragraphs": [
+      "Sample & Sons does not exist. This page shows how a barbershop’s own story would look here: who cuts the hair, how the shop started and what to expect in the chair.",
+      "Two or three honest sentences from the owner are all this section needs."
+    ]
+  },
+  "gallery": [
+    {
+      "file": "shaving-bowl.jpg",
+      "alt": "Badger-hair shaving brush in a white bowl",
+      "credit": {
+        "name": "scott feldstein",
+        "url": "https://www.flickr.com/photos/scottfeldstein/358310105",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0/"
+      }
+    },
+    {
+      "file": "chrome-razor.jpg",
+      "alt": "Chrome safety razor on white",
+      "credit": {
+        "name": "mjtmail (tiggy)",
+        "url": "https://www.flickr.com/photos/mjtmail/13915752234",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0/"
+      }
+    },
+    {
+      "file": "straight-razor.jpg",
+      "alt": "Old straight razor with a bamboo-style handle",
+      "credit": {
+        "name": "Wystan",
+        "url": "https://www.flickr.com/photos/70251312@N00/8012904007",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0/"
+      }
+    },
+    {
+      "file": "brush-stand.jpg",
+      "alt": "Razor and shaving brush on a chrome stand",
+      "credit": {
+        "name": "Per Ljung",
+        "url": "https://www.flickr.com/photos/ljungsgarderob/6115179019",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0/"
+      }
+    },
+    {
+      "file": "razor-steel.jpg",
+      "alt": "Steel safety razor seen from the side",
+      "credit": {
+        "name": "BenGrantham",
+        "url": "https://www.flickr.com/photos/ijammin/13590618853",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0/"
+      }
+    }
+  ],
+  "reviews": []
+}
