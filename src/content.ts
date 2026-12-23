@@ -29,7 +29,13 @@ export type Item = {
   tags?: string[];
   date?: DateRange;
   link?: string;
+  /** Small logo shown on the card. Files live in public/logos/. */
+  logo?: Image;
+  /** Photos shown on the card (first one is shown largest). Files live in public/images/. */
+  photos?: Image[];
 };
+
+export type Image = { src: string; alt: string };
 
 // ─── Site-wide ────────────────────────────────────────────────
 export const site = {
@@ -48,8 +54,8 @@ export const site = {
   email: "magnattamattia@gmail.com",
   linkedin: "https://www.linkedin.com/", // TODO: replace with your profile URL
   resume: "/resume.pdf", // put the file at public/resume.pdf
-  // Put a photo at public/headshot.jpg and set this to "/headshot.jpg".
-  headshot: null as string | null,
+  // Your photo, from public/headshot.jpg. Set to null to show the "MM" placeholder.
+  headshot: "/headshot.jpg" as string | null,
   keywords: [
     "Mattia Magnatta",
     "AI Explorer Foundation",
@@ -116,6 +122,25 @@ export const ventures: Item[] = [
       "Won a ~$10,000 grant from the Dragon Kim Foundation",
     ],
     stat: { value: "~$10K", label: "Dragon Kim Foundation grant" },
+    logo: { src: "/logos/dragonkim.png", alt: "The Dragon Kim Foundation logo" },
+    photos: [
+      {
+        src: "/images/ai-explorer-workshop-3.jpg",
+        alt: "Mattia and a co-founder teaching a lesson on AI methods at an AI Explorer workshop",
+      },
+      {
+        src: "/images/ai-explorer-workshop-4.jpg",
+        alt: "Group photo of students in AI Explorer Foundation shirts at a workshop",
+      },
+      {
+        src: "/images/ai-explorer-workshop-2.jpg",
+        alt: "Mattia, a co-founder and a student giving a thumbs up at an AI Explorer workshop",
+      },
+      {
+        src: "/images/ai-explorer-workshop-1.jpg",
+        alt: "Students working together on laptops during an AI Explorer workshop",
+      },
+    ],
     tags: ["Nonprofit", "Education", "AI"],
     date: { start: "2024", end: "present" }, // TODO: confirm start year
   },
@@ -140,12 +165,14 @@ export const policy: Item[] = [
     description:
       "Global research fellowship with a 3% acceptance rate. My capstone lays out a policy roadmap for closing the AI literacy gap.",
     stat: { value: "3%", label: "acceptance rate" },
+    logo: { src: "/logos/yip.png", alt: "Institute for Youth in Policy logo" },
     tags: ["Fellowship", "Capstone"],
     date: { start: "2025-04", end: "2026-08" },
   },
   {
     role: "AI Policy Analyst Intern",
     org: "YIP AI Policy Center",
+    logo: { src: "/logos/yip.png", alt: "Institute for Youth in Policy logo" },
     description:
       "Co-writing AI policy briefs on three-week cycles, from research to finished brief.",
     tags: ["Policy briefs"],
@@ -176,6 +203,7 @@ export const leadership: Item[] = [
   {
     role: "Member, 4 years",
     org: "City of Rancho Palos Verdes Youth Advisory Council",
+    logo: { src: "/logos/yac.png", alt: "City of Rancho Palos Verdes Youth Advisory Committee logo" },
     description:
       "Advising the city on issues affecting young residents. Led an e-bike safety initiative in partnership with a local TV station.",
     highlights: ["Led an e-bike safety initiative with a local TV station"],
