@@ -1,0 +1,46 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-body), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-heading), var(--font-body), sans-serif;
+}
+@theme {
+  --color-paper: #f3f7f5;
+  --color-ink: #14231d;
+  --color-soft: #52615a;
+  --color-rule: #d0dbd5;
+  --color-field: #788a81;
+  --color-brand: #0b5d4b;
+  --color-brand-dark: #07463a;
+  --color-mint: #dcefe7;
+  --color-bad: #a3271f;
+}
+
+@layer base {
+  body { @apply bg-paper font-sans text-ink antialiased; }
+  h1, h2, h3 { @apply font-display text-balance; }
+  h1 { @apply text-3xl font-bold tracking-tight; }
+  h2 { @apply text-xl font-bold; }
+  a:focus-visible, button:focus-visible, summary:focus-visible { @apply outline-2 outline-offset-2 outline-brand; }
+  button:not(:disabled), summary { cursor: pointer; }
+}
+
+@layer components {
+  .btn { @apply inline-flex min-h-11 items-center justify-center rounded-md bg-brand px-5 font-semibold text-white hover:bg-brand-dark disabled:opacity-50; }
+  .btn-plain { @apply inline-flex min-h-11 items-center justify-center rounded-md border border-field bg-white px-5 font-semibold text-ink hover:border-brand hover:text-brand disabled:opacity-50; }
+  .link { @apply text-brand underline underline-offset-2 hover:text-brand-dark; }
+  .field { @apply mt-1 block w-full rounded-md border border-field bg-white px-3 py-2.5 text-base focus:border-brand focus:outline-2 focus:outline-brand; }
+  .panel { @apply rounded-lg border border-rule bg-white p-5 sm:p-6; }
+}
+
+/* Shop awning: the one decorative motif, used on the header and the printed sign. */
+.awning {
+  height: 14px;
+  background: repeating-linear-gradient(90deg, #0b5d4b 0 28px, #a9d3c3 28px 56px);
+  mask: radial-gradient(circle at 14px 0, #000 13.5px, transparent 14px) 0 0 / 28px 14px repeat-x;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+@page { margin: 0; }
+@media print { body { background: #fff; } }

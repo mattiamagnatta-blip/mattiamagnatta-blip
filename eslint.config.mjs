@@ -12,8 +12,9 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
-    // StudentKit is a separate project with its own config.
+    // Separate projects with their own config.
     "studentkit/**",
+    "reviewlift/**",
   ]),
 ]);
 
