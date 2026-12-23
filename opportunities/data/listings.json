@@ -1,0 +1,356 @@
+[
+  {
+    "eligibility_note": "Also open to grades 7 and 8. You must be 13 or older and live in the US, a US territory or military base, or Canada (except Quebec).",
+    "grades": [
+      9,
+      10,
+      11,
+      12
+    ],
+    "format": "online",
+    "location": "Enter online; judged by region",
+    "states": [],
+    "program_dates": "Regional results January 27, 2027. National results March 31, 2027.",
+    "cost_type": "paid",
+    "cost_note": "$15 for each individual entry, or $40 for a portfolio (seniors only).",
+    "financial_aid": true,
+    "aid_note": "Fee waivers are offered in every region for teens who can’t afford the entry fee.",
+    "deadline": "2027-01-04",
+    "deadline_note": "This is the latest regional deadline. Yours may be earlier or already past, so check your region.",
+    "slug": "scholastic-art-writing-awards-2027",
+    "name": "Scholastic Art & Writing Awards",
+    "organization": "Alliance for Young Artists & Writers",
+    "type": "competition",
+    "description": "A contest for original art and writing by teens, with more than twenty categories to choose from. Work is judged in your own region first, and top regional pieces move on to national judging. Seniors can also enter a portfolio.",
+    "subjects": [
+      "Arts",
+      "Writing"
+    ],
+    "official_url": "https://www.artandwriting.org/awards/how-to-enter/",
+    "source_urls": [
+      "https://www.artandwriting.org/awards/how-to-enter/",
+      "https://www.artandwriting.org/awards/how-to-enter/calendar/",
+      "https://www.artandwriting.org/frequently-asked-questions/"
+    ],
+    "last_verified_at": "2026-12-23"
+  },
+  {
+    "eligibility_note": "Teams of 2 to 4 high school students aged 14 to 18 at the submission deadline, plus an adult advisor aged 21 or older. Open to teams from any country.",
+    "grades": [
+      9,
+      10,
+      11,
+      12
+    ],
+    "format": "hybrid",
+    "location": "Submit online; finalists attend the summit in person",
+    "states": [],
+    "program_dates": "Finalists announced March 9. Summit April 29–30, 2027.",
+    "cost_type": null,
+    "cost_note": null,
+    "financial_aid": null,
+    "aid_note": null,
+    "deadline": "2027-01-14",
+    "deadline_note": "Closes at 5 pm EST.",
+    "slug": "diamond-challenge-2027",
+    "name": "Diamond Challenge",
+    "organization": "Horn Entrepreneurship, University of Delaware",
+    "type": "competition",
+    "description": "Teams of high school students turn an idea into a business or social venture and submit it for review. Teams that advance pitch either live or by video, and finalists compete for prize money at a spring summit.",
+    "subjects": [
+      "Business"
+    ],
+    "official_url": "https://diamondchallenge.org/competition/",
+    "source_urls": [
+      "https://diamondchallenge.org/competition/",
+      "https://diamondchallenge.org/"
+    ],
+    "last_verified_at": "2026-12-23"
+  },
+  {
+    "eligibility_note": "For students enrolled in an Ohio high school and entering grade 11 or 12 in fall 2027. You must be a US citizen or permanent resident, at least 16 by July 1, 2027, with a 3.2 GPA or higher.",
+    "grades": [
+      10,
+      11
+    ],
+    "format": "in_person",
+    "location": "Cleveland, Ohio",
+    "states": [
+      "OH"
+    ],
+    "program_dates": "One of three weeks in 2027: July 12–16, July 19–23 or July 26–30.",
+    "cost_type": "free",
+    "cost_note": "No fee. You arrange and pay for your own housing and transportation.",
+    "financial_aid": null,
+    "aid_note": null,
+    "deadline": "2027-01-31",
+    "deadline_note": "Closes at 11:59 pm EST. A recommendation letter is also required.",
+    "slug": "nasa-glenn-high-school-engineering-institute-2027",
+    "name": "NASA Glenn High School Engineering Institute",
+    "organization": "NASA Glenn Research Center",
+    "type": "summer_program",
+    "description": "One week inside a NASA research center for students in Ohio. Participants work through engineering projects designed by NASA staff, tour labs and test facilities, and present what they built to NASA experts.",
+    "subjects": [
+      "Engineering",
+      "Science"
+    ],
+    "official_url": "https://www.nasa.gov/learning-resources/for-students-grades-9-12/nasa-glenn-high-school-engineering-institute/",
+    "source_urls": [
+      "https://www.nasa.gov/learning-resources/for-students-grades-9-12/nasa-glenn-high-school-engineering-institute/"
+    ],
+    "last_verified_at": "2026-12-23"
+  },
+  {
+    "eligibility_note": "You must be a US citizen or permanent resident and at least 16 by June 28, 2027. Each school can nominate up to three students.",
+    "grades": [
+      11
+    ],
+    "format": "in_person",
+    "location": "Stony Brook, New York",
+    "states": [
+      "NY"
+    ],
+    "program_dates": "June 28 to August 6, 2027",
+    "cost_type": "paid",
+    "cost_note": "$75 application fee and no program fee. You pay for your own meals, plus housing if you live on campus (the program estimates about $2,700) or transportation if you commute.",
+    "financial_aid": true,
+    "aid_note": "You can request an application fee waiver for financial hardship.",
+    "deadline": "2027-02-05",
+    "deadline_note": "Closes at 11:59 pm Eastern. Your school must nominate you by January 29, 2027.",
+    "slug": "simons-summer-research-program-2027",
+    "name": "Simons Summer Research Program",
+    "organization": "Stony Brook University",
+    "type": "summer_program",
+    "description": "High school juniors join a Stony Brook faculty member’s research group for six weeks, contribute to work already in progress, and finish with a research poster. Your school has to nominate you before you can apply, so talk to a teacher or counselor early.",
+    "subjects": [
+      "Science",
+      "Mathematics",
+      "Engineering",
+      "Computer science"
+    ],
+    "official_url": "https://www.stonybrook.edu/simons/",
+    "source_urls": [
+      "https://www.stonybrook.edu/simons/",
+      "https://www.stonybrook.edu/simons/apply/",
+      "https://www.stonybrook.edu/simons/about/faqs.html"
+    ],
+    "last_verified_at": "2026-12-23"
+  },
+  {
+    "eligibility_note": "Students outside the United States can apply. Ninth graders are not eligible.",
+    "grades": [
+      10,
+      11,
+      12
+    ],
+    "format": "in_person",
+    "location": "Iowa City, Iowa",
+    "states": [
+      "IA"
+    ],
+    "program_dates": "Session 1: June 13–26, 2027. Session 2: July 11–24, 2027.",
+    "cost_type": "paid",
+    "cost_note": "$2,500 for a two-week session, including room and board, plus a $10 reading fee to apply.",
+    "financial_aid": true,
+    "aid_note": "Need-based grants cover full or partial tuition. The reading fee can be waived.",
+    "deadline": "2027-02-07",
+    "deadline_note": "Applications are only accepted January 25 to February 7, closing at 11:59 pm Central.",
+    "slug": "iowa-young-writers-studio-summer-2027",
+    "name": "Iowa Young Writers’ Studio: Summer Residential Program",
+    "organization": "University of Iowa",
+    "type": "summer_program",
+    "description": "Two weeks of living on campus and writing alongside other teens. You pick one core course, such as fiction, poetry, playwriting or TV writing, share drafts with your class for feedback, and can join readings and open mics.",
+    "subjects": [
+      "Writing",
+      "Arts"
+    ],
+    "official_url": "https://iyws.program.uiowa.edu/how-to-apply/summer-residential-program",
+    "source_urls": [
+      "https://iyws.program.uiowa.edu/how-to-apply/summer-residential-program",
+      "https://iyws.program.uiowa.edu/2-week-summer-residential-program/fees-and-financial-aid",
+      "https://iyws.program.uiowa.edu/2-week-summer-residential-program"
+    ],
+    "last_verified_at": "2026-12-23"
+  },
+  {
+    "eligibility_note": "You must be 18 or younger on the deadline, and a US citizen or permanent resident living in the US (or stationed overseas for active US military duty). Teams of two can apply. You need two nominators.",
+    "grades": null,
+    "format": null,
+    "location": "Apply from home; award events in Washington, DC",
+    "states": [],
+    "program_dates": "Applicants hear back by July 15. Award events are in September.",
+    "cost_type": null,
+    "cost_note": null,
+    "financial_aid": null,
+    "aid_note": null,
+    "deadline": "2027-02-17",
+    "deadline_note": "Everything is due by 11:59 pm Pacific. A short first part must be approved before you can finish the rest.",
+    "slug": "davidson-fellows-scholarship-2027",
+    "name": "Davidson Fellows Scholarship",
+    "organization": "Davidson Institute",
+    "type": "fellowship",
+    "description": "Scholarships of $25,000, $50,000 or $100,000 for young people who have finished a substantial piece of original work. Categories cover science, technology, engineering, math, literature, music and philosophy, plus one called Outside the Box. Community service projects aren’t accepted.",
+    "subjects": [
+      "Science",
+      "Engineering",
+      "Mathematics",
+      "Computer science",
+      "Writing",
+      "Music",
+      "Humanities"
+    ],
+    "official_url": "https://www.davidsongifted.org/gifted-programs/fellows-scholarship/",
+    "source_urls": [
+      "https://www.davidsongifted.org/gifted-programs/fellows-scholarship/",
+      "https://www.davidsongifted.org/gifted-programs/fellows-scholarship/eligibility/",
+      "https://www.davidsongifted.org/gifted-programs/fellows-scholarship/eligibility/how-to-apply/"
+    ],
+    "last_verified_at": "2026-12-23"
+  },
+  {
+    "eligibility_note": "You must be at least 16 and not yet 19 throughout the program, with the coursework your project requires. International students can apply.",
+    "grades": [
+      11
+    ],
+    "format": "in_person",
+    "location": "Ten host campuses in the US and Canada, plus field ecology in Costa Rica",
+    "states": [
+      "AR",
+      "FL",
+      "GA",
+      "OH",
+      "OR",
+      "PA",
+      "TX",
+      "WI"
+    ],
+    "program_dates": "Five weeks between June 14 and August 6, 2027, depending on the campus",
+    "cost_type": "paid",
+    "cost_note": "$12,200, including room, board and supplies. Applying is free.",
+    "financial_aid": true,
+    "aid_note": "Need-based aid can cover part or all of the fee and may help with travel. Needing aid doesn’t affect admission.",
+    "deadline": "2027-02-17",
+    "deadline_note": "Applications open January 4 and close at 11:59 pm Pacific.",
+    "slug": "summer-science-program-2027",
+    "name": "Summer Science Program",
+    "organization": "SSP International",
+    "type": "summer_program",
+    "description": "Five weeks of team research on a college campus for high school juniors. You choose one field when you apply, such as astrophysics, biochemistry, genomics or cell biology, and carry a real project through from data collection to results. There are no grades or tests.",
+    "subjects": [
+      "Science"
+    ],
+    "official_url": "https://ssp.org/application/",
+    "source_urls": [
+      "https://ssp.org/application/",
+      "https://ssp.org/program-overview/",
+      "https://ssp.org/fees-financial-aid/",
+      "https://ssp.org/host-campuses/",
+      "https://ssp.org/faqs/"
+    ],
+    "last_verified_at": "2026-12-23"
+  },
+  {
+    "eligibility_note": "You must be a US citizen, at least 18 when the session starts, a high school graduate by then, and have a 3.0 GPA.",
+    "grades": [
+      12
+    ],
+    "format": "in_person",
+    "location": "NASA centers around the country",
+    "states": [],
+    "program_dates": "June 7 to August 13, 2027",
+    "cost_type": "stipend",
+    "cost_note": "Interns receive a stipend based on academic level and session length. You find and pay for your own housing.",
+    "financial_aid": null,
+    "aid_note": null,
+    "deadline": "2027-03-01",
+    "deadline_note": "Closes at 11:59 pm EST.",
+    "slug": "nasa-ostem-internship-summer-2027",
+    "name": "NASA OSTEM Internship, Summer 2027",
+    "organization": "NASA Office of STEM Engagement",
+    "type": "internship",
+    "description": "A ten-week summer placement working on a NASA project with a staff mentor. Most interns are in college, but seniors can apply for the summer right after they graduate. Placements aren’t limited to science and engineering.",
+    "subjects": [
+      "Science",
+      "Engineering"
+    ],
+    "official_url": "https://www.nasa.gov/learning-resources/internship-programs/",
+    "source_urls": [
+      "https://www.nasa.gov/learning-resources/internship-programs/",
+      "https://www.nasa.gov/learning-resources/internship-programs/intern-frequently-asked-questions/"
+    ],
+    "last_verified_at": "2026-12-23"
+  },
+  {
+    "eligibility_note": "You must be a US citizen or permanent resident.",
+    "grades": [
+      11
+    ],
+    "format": "in_person",
+    "location": "MIT, Cambridge, Massachusetts",
+    "states": [
+      "MA"
+    ],
+    "program_dates": null,
+    "cost_type": "free",
+    "cost_note": "Free, including room and board. You only pay for travel to and from MIT.",
+    "financial_aid": null,
+    "aid_note": null,
+    "deadline": null,
+    "deadline_note": "The site says February 1 at 11:59 pm PST but doesn’t give a year.",
+    "slug": "mites-summer",
+    "name": "MITES Summer",
+    "organization": "Massachusetts Institute of Technology",
+    "type": "summer_program",
+    "description": "Six weeks living at MIT and taking five courses across math, physics, life sciences, the humanities and a project-based elective. The program also includes lab tours and college admissions advice, and the workload is meant to be heavy.",
+    "subjects": [
+      "Science",
+      "Mathematics",
+      "Engineering",
+      "Computer science",
+      "Humanities"
+    ],
+    "official_url": "https://mites.mit.edu/discover-mites/mites-summer/",
+    "source_urls": [
+      "https://mites.mit.edu/discover-mites/mites-summer/",
+      "https://mites.mit.edu/discover-mites/apply-to-mites/prepare-your-application-mites-summer-and-mites-semester/",
+      "https://mites.mit.edu/discover-mites/faq-for-prospective-students/faqs-mites-semester-and-mites-summer/"
+    ],
+    "last_verified_at": "2026-12-23"
+  },
+  {
+    "eligibility_note": "By the first day you must be 14 to 18, have finished 9th grade, and not be enrolled full time in college. International students can apply.",
+    "grades": [
+      9,
+      10,
+      11,
+      12
+    ],
+    "format": "in_person",
+    "location": "Boston University, Boston, Massachusetts",
+    "states": [
+      "MA"
+    ],
+    "program_dates": "June 27 to August 7, 2027",
+    "cost_type": "paid",
+    "cost_note": "Up to $8,500 for the six weeks, depending on aid.",
+    "financial_aid": true,
+    "aid_note": "Free for US families earning under $100,000 a year. Other need-based aid is available, and the aid form is due March 15.",
+    "deadline": null,
+    "deadline_note": "The site lists the end of February 2027 but hasn’t set the exact date.",
+    "slug": "promys-2027",
+    "name": "PROMYS",
+    "organization": "PROMYS at Boston University",
+    "type": "summer_program",
+    "description": "A six-week residential math program where students work through demanding problem sets together. The application includes a problem set of its own, so leave plenty of time to think.",
+    "subjects": [
+      "Mathematics"
+    ],
+    "official_url": "https://promys.org/programs/promys/for-students/",
+    "source_urls": [
+      "https://promys.org/programs/promys/for-students/",
+      "https://promys.org/programs/promys/for-students/application/",
+      "https://promys.org/programs/promys/for-students/scholarships/"
+    ],
+    "last_verified_at": "2026-12-23"
+  }
+]

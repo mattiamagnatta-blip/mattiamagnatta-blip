@@ -25,7 +25,7 @@ export function buildDigest(items: Opportunity[], email: string, token: string):
     },
     text: [
       `Deadlines in the next ${DAYS_AHEAD} days`,
-      ...items.map((o) => `${formatDate(o.deadline!)}: ${o.name} (${o.organization})\n${formatGrades(o.grades)}. Cost: ${formatCost(o)}.${o.stale ? `\n${flag}` : ""}\n${base}/opportunities/${o.slug}`),
+      ...items.map((o) => `${formatDate(o.deadline!)}: ${o.name} (${o.organization})\n${o.deadline_note ? `${o.deadline_note}\n` : ""}${formatGrades(o.grades)}. Cost: ${formatCost(o)}.${o.stale ? `\n${flag}` : ""}\n${base}/opportunities/${o.slug}`),
       `Always confirm dates on the official site.`,
       `Unsubscribe: ${unsub}\n${SITE.name}, ${address}`,
     ].join("\n\n"),
@@ -34,7 +34,7 @@ export function buildDigest(items: Opportunity[], email: string, token: string):
 ${items.map((o) => `<div style="border-top:1px solid #d5dae1;padding:14px 0">
 <strong>${formatDate(o.deadline!)}</strong><br>
 <a href="${base}/opportunities/${o.slug}" style="color:#1d4ed8;font-size:17px">${escapeHtml(o.name)}</a><br>
-${escapeHtml(o.organization)}<br>${formatGrades(o.grades)}. Cost: ${formatCost(o)}.${o.stale ? `<br><em>${flag}</em>` : ""}</div>`).join("\n")}
+${escapeHtml(o.organization)}<br>${o.deadline_note ? `${escapeHtml(o.deadline_note)}<br>` : ""}${formatGrades(o.grades)}. Cost: ${formatCost(o)}.${o.stale ? `<br><em>${flag}</em>` : ""}</div>`).join("\n")}
 <p>Always confirm dates on the official site.</p>
 <p style="color:#555;font-size:13px">You signed up for this weekly email. <a href="${unsub}">Unsubscribe</a><br>${SITE.name}, ${escapeHtml(address)}</p></div>`,
   };

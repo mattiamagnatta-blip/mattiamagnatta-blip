@@ -38,6 +38,7 @@ export function ListingRow({ o }: { o: Opportunity }) {
             <div key={k} className="flex gap-1.5"><dt className="text-muted">{k}:</dt><dd><Value>{v}</Value></dd></div>
           ))}
         </dl>
+        {o.deadline_note && <p className="mt-2 max-w-prose text-sm"><span className="text-muted">Deadline note: </span>{o.deadline_note}</p>}
         {o.stale && <p className="mt-2"><Stale /></p>}
       </div>
     </li>
