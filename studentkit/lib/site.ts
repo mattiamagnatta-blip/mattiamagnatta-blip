@@ -11,6 +11,7 @@ export type Tool = {
   name: string;
   short: string;
   icon: string;
+  color: string; // accent color for this tool (tiles, header, buttons)
   title: string; // <title>, ~50-60 chars
   description: string; // meta description, ~140-160 chars
 };
@@ -18,6 +19,7 @@ export type Tool = {
 export const TOOLS: Tool[] = [
   {
     slug: 'gpa-calculator',
+    color: '#4f46e5',
     name: 'GPA Calculator',
     short: 'Weighted and unweighted GPA for high school and college.',
     icon: '🎓',
@@ -27,6 +29,7 @@ export const TOOLS: Tool[] = [
   },
   {
     slug: 'act-sat-converter',
+    color: '#0284c7',
     name: 'ACT ↔ SAT Converter',
     short: 'Convert ACT and SAT scores and see estimated percentiles.',
     icon: '📊',
@@ -36,6 +39,7 @@ export const TOOLS: Tool[] = [
   },
   {
     slug: 'pomodoro-timer',
+    color: '#dc2626',
     name: 'Pomodoro Study Timer',
     short: 'Focus in 25-minute sprints with automatic breaks.',
     icon: '🍅',
@@ -45,6 +49,7 @@ export const TOOLS: Tool[] = [
   },
   {
     slug: 'citation-generator',
+    color: '#d97706',
     name: 'Citation Generator',
     short: 'Create MLA, APA and Chicago citations for websites, books and articles.',
     icon: '📚',
@@ -54,6 +59,7 @@ export const TOOLS: Tool[] = [
   },
   {
     slug: 'final-grade-calculator',
+    color: '#059669',
     name: 'Final Grade Calculator',
     short: 'Find out what you need on the final to get the grade you want.',
     icon: '🎯',
@@ -63,6 +69,7 @@ export const TOOLS: Tool[] = [
   },
   {
     slug: 'word-counter',
+    color: '#7c3aed',
     name: 'Word & Character Counter',
     short: 'Count words, characters, sentences and reading time for essays.',
     icon: '📝',
@@ -72,6 +79,7 @@ export const TOOLS: Tool[] = [
   },
   {
     slug: 'college-deadline-countdown',
+    color: '#db2777',
     name: 'College Deadline Countdown',
     short: 'Count down to Early Decision, Regular Decision, FAFSA and more.',
     icon: '⏳',
