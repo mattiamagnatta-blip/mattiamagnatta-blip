@@ -17,9 +17,10 @@ export default function Home() {
     url: `${SITE_URL}/`,
   };
   return (
-    <div className="container">
+    <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
-      <section className="hero">
+      <div className="hero-band">
+      <section className="hero container">
         <h1>Free tools that make school easier</h1>
         <p className="muted">
           Calculate your GPA, convert test scores, cite sources, and stay on top of deadlines — fast, free, and with no
@@ -32,11 +33,13 @@ export default function Home() {
           <span className="badge">Private — runs in your browser</span>
         </div>
       </section>
+      </div>
 
+      <div className="container">
       <section id="tools" aria-label="All tools">
         <div className="grid">
           {TOOLS.map((t) => (
-            <Link key={t.slug} href={`/${t.slug}/`} className="tile big">
+            <Link key={t.slug} href={`/${t.slug}/`} className="tile big tinted" style={{ '--primary': t.color } as React.CSSProperties}>
               <span className="tile-icon" aria-hidden="true">{t.icon}</span>
               <strong>{t.name}</strong>
               <span className="muted">{t.short}</span>
@@ -59,6 +62,7 @@ export default function Home() {
           or a college student figuring out what you need on a final, there is a tool here to save you time.
         </p>
       </section>
-    </div>
+      </div>
+    </>
   );
 }

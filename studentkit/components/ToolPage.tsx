@@ -49,17 +49,22 @@ export default function ToolPage({
   const others = TOOLS.filter((t) => t.slug !== slug);
 
   return (
-    <div className="container">
+    <div className="tinted" style={{ '--primary': tool.color } as React.CSSProperties}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
-      <nav className="crumbs" aria-label="Breadcrumb">
-        <Link href="/">Home</Link> / <span>{tool.name}</span>
-      </nav>
-      <header className="tool-head">
-        <h1>
-          <span aria-hidden="true">{tool.icon}</span> {tool.name}
-        </h1>
-        <p className="lead">{tool.short}</p>
-      </header>
+      <div className="tool-band">
+        <div className="container">
+          <nav className="crumbs" aria-label="Breadcrumb">
+            <Link href="/">Home</Link> / <span>{tool.name}</span>
+          </nav>
+          <header className="tool-head">
+            <h1>
+              <span className="tile-icon" aria-hidden="true">{tool.icon}</span> {tool.name}
+            </h1>
+            <p className="lead">{tool.short}</p>
+          </header>
+        </div>
+      </div>
+      <div className="container">
 
       <AdSlot position="top" />
 
@@ -86,7 +91,7 @@ export default function ToolPage({
         <h2>More free student tools</h2>
         <div className="grid small">
           {others.map((t) => (
-            <Link key={t.slug} href={`/${t.slug}/`} className="tile">
+            <Link key={t.slug} href={`/${t.slug}/`} className="tile tinted" style={{ '--primary': t.color } as React.CSSProperties}>
               <span className="tile-icon" aria-hidden="true">{t.icon}</span>
               <span>{t.name}</span>
             </Link>
@@ -95,6 +100,7 @@ export default function ToolPage({
       </section>
 
       <AdSlot position="bottom" />
+      </div>
     </div>
   );
 }
