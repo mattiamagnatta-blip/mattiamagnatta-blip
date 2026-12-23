@@ -1,0 +1,20 @@
+{
+  "name": "Example client",
+  "podcast": "The Example Show",
+  "hosts": "Host name",
+  "audience": "Who listens, and what they want from the show",
+  "tone": "Warm, direct and curious. Sounds like a smart friend, not a marketer.",
+  "style_rules": "Short paragraphs. Plain words. No hype.",
+  "words_to_use": "",
+  "words_to_avoid": "game-changer, unlock, dive in, delve",
+  "call_to_action": "Listen to the full episode wherever you get your podcasts.",
+  "writing_sample": "",
+  "emoji": false,
+  "hashtags": false,
+  "language": "",
+  "clip_min_seconds": 15,
+  "clip_max_seconds": 60,
+  "caption_color": "#FFFFFF",
+  "highlight_color": "#FFDF3A",
+  "background_color": "#17181C"
+}

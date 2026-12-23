@@ -14,6 +14,8 @@ const eslintConfig = defineConfig([
     "next-env.d.ts",
     // StudentKit is a separate project with its own config.
     "studentkit/**",
+    // Podpack is a separate Python app with a static site.
+    "podpack/**",
   ]),
 ]);
 

@@ -1,0 +1,9 @@
+# Client recordings, transcripts and finished packs stay on this computer.
+/workspace/
+/packs/
+/clients/*
+!/clients/example-client.json
+.venv/
+__pycache__/
+.pytest_cache/
+.env

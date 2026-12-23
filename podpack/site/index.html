@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Podpack: content packs for podcasters</title>
+<meta name="description" content="Send one podcast episode. Get back a transcript, show notes, a newsletter, social posts and vertical clips, with every quote checked word for word.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%23ffdf3a'/><path d='M7 11h18M7 17h12M7 23h15' stroke='%2317181c' stroke-width='3'/></svg>">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@600;700&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#17181c;--soft:#54565f;--hi:#ffdf3a;--pale:#fff3b0;--pen:#2438e0;--line:#d9dade;color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.55 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Familjen Grotesk","Instrument Sans",system-ui,sans-serif;font-weight:700;line-height:1.05;letter-spacing:-.025em;margin:0;text-wrap:balance}
+h1{font-size:clamp(40px,5.6vw,68px)}h2{font-size:clamp(32px,4vw,50px)}h3{font-size:22px;letter-spacing:-.01em;line-height:1.2}
+p{margin:0 0 14px;max-width:62ch}a{color:inherit}
+.band{padding:clamp(52px,7vw,100px) max(5vw,18px)}
+.in{max-width:1180px;margin:auto}
+.lead{font-size:clamp(18px,1.7vw,21px);line-height:1.5}
+.btn{display:inline-flex;align-items:center;min-height:50px;padding:10px 22px;border-radius:9px;border:0;background:var(--ink);color:#fff;font:600 17px "Instrument Sans",system-ui,sans-serif;text-decoration:none;cursor:pointer}
+.btn:hover{background:var(--pen)}
+:focus-visible{outline:3px solid var(--pen);outline-offset:3px}
+mark{background:var(--hi);color:inherit;padding:.05em .15em;border-radius:3px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.hero{background:var(--hi);padding-top:0}
+header{display:flex;align-items:center;gap:26px;padding:22px 0;margin-bottom:clamp(24px,4vw,56px)}
+header b{font:700 25px "Familjen Grotesk",system-ui,sans-serif;letter-spacing:-.03em;margin-right:auto}
+header a{text-decoration:none;font-weight:500;padding:10px 0}header a:hover{text-decoration:underline}
+.top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(28px,5vw,72px);align-items:center}
+.top .lead{margin:22px 0 28px}
+.act{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center}
+.desk{position:relative;padding:0 188px 40px 0}
+.sheet{background:#fff;padding:28px 30px;border-radius:4px;box-shadow:12px 14px 0 rgb(23 24 28/.13);transform:rotate(-1.6deg);font-size:16px}
+.sheet p{display:grid;grid-template-columns:46px 1fr;margin:0 0 11px}
+.sheet p:last-child{margin:0}.sheet time{color:var(--pen);font-variant-numeric:tabular-nums}
+.phone{position:absolute;right:0;bottom:-22px;width:212px;border:7px solid var(--ink);border-radius:26px;overflow:hidden;background:var(--ink);box-shadow:12px 14px 0 rgb(23 24 28/.16)}
+video{display:block;width:100%;aspect-ratio:9/16;background:var(--ink)}
+.phone img{display:block;width:100%;height:auto}
+.note{font-size:15px;color:var(--soft);margin-top:14px}
+.tabs{display:grid;grid-template-columns:230px minmax(0,1fr);gap:clamp(20px,4vw,60px);margin-top:36px;align-items:start}
+.list{display:flex;flex-direction:column;border-top:2px solid var(--ink)}
+.list button{all:unset;box-sizing:border-box;cursor:pointer;padding:14px 12px;border-bottom:1px solid var(--line);font-weight:600}
+.list button:hover{background:#f4f4f2}.list button[aria-selected=true]{background:var(--hi)}
+.list button:focus-visible{outline:3px solid var(--pen);outline-offset:-3px}
+.panel h3{margin:0 0 12px}.panel h3:not(:first-child){margin-top:28px}.panel ul,.panel ol{padding-left:22px;margin:0 0 14px}.panel li{margin-bottom:6px;max-width:62ch}
+.panel dl{display:grid;grid-template-columns:62px 1fr;gap:9px;margin:0}.panel dt{color:var(--pen);font-variant-numeric:tabular-nums}.panel dd{margin:0;max-width:62ch}
+.panel section>:last-child{margin-bottom:0}
+.dark{background:var(--ink);color:#fff}.dark .note{color:#c4c6cf}
+.clips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3.5vw,48px);margin-top:36px}
+.clips video{border-radius:14px;outline:1px solid #3d3f48}.clips h3{margin:18px 0 6px}.clips p{margin:0;color:#dcdde3;font-size:16px}
+.rules{background:var(--pale)}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,6vw,90px);align-items:start}
+.rules .item{border-top:2px solid var(--ink);padding:18px 0 14px}.rules .item p{margin:6px 0 0}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3.5vw,48px);margin-top:34px;padding:0;list-style:none}
+.steps li{border-top:8px solid var(--hi);padding-top:16px}.steps p{margin-top:8px}
+.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:36px;border:2px solid var(--ink);border-radius:12px;overflow:hidden}
+.plans>div{padding:28px;display:flex;flex-direction:column}.plans>div+div{border-left:2px solid var(--ink)}.plans>div:nth-child(2){background:var(--hi)}
+.price{font:700 50px/1 "Familjen Grotesk",system-ui,sans-serif;letter-spacing:-.03em;margin:16px 0 2px}
+.plans ul{padding-left:20px;margin:16px 0 24px}.plans .btn{margin-top:auto;justify-content:center}
+details{border-top:1px solid var(--line);padding:4px 0}details:last-child{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;font-weight:600;padding:13px 0}details p{padding-bottom:6px}
+form{display:grid;grid-template-columns:1fr 1fr;gap:18px 20px}
+form>*{grid-column:1/-1}form .half{grid-column:auto}
+label{font-weight:600}label small{display:block;font-weight:400;font-size:15px;color:#3b3d45}
+input:not([type=checkbox]),select,textarea{display:block;width:100%;min-height:48px;margin-top:6px;padding:11px 13px;font:inherit;font-weight:400;color:var(--ink);background:#fff;border:1.5px solid var(--ink);border-radius:8px}
+textarea{min-height:110px;resize:vertical}
+.tick{display:flex;gap:12px;font-weight:500}.tick input{width:22px;height:22px;flex:none;margin:2px 0 0;accent-color:var(--pen)}
+.trap{position:absolute;left:-9999px}
+#result{padding:16px 18px;background:#fff;border-radius:8px;border:1.5px solid var(--ink)}#result pre{white-space:pre-wrap;overflow-wrap:anywhere;font:15px/1.5 "Instrument Sans",system-ui,sans-serif;margin:10px 0 14px}
+[hidden]{display:none!important}
+footer{padding:28px max(5vw,18px);background:var(--ink);color:#fff}
+@media(max-width:900px){.top,.split{grid-template-columns:minmax(0,1fr)}header a:not(:last-child){display:none}.tabs{grid-template-columns:minmax(0,1fr)}.list{display:grid;grid-template-columns:1fr 1fr}.plans{grid-template-columns:minmax(0,1fr)}.plans>div+div{border-left:0;border-top:2px solid var(--ink)}.steps{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px){.clips{grid-template-columns:minmax(0,1fr);max-width:330px;margin-inline:auto;gap:40px}form .half{grid-column:1/-1}.desk{padding:0 20px 150px 0}.sheet{padding:20px 18px;font-size:15px}.phone{width:150px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="band hero"><div class="in">
+<header><b>Podpack</b><a href="#sample">Sample pack</a><a href="#pricing">Pricing</a><a href="#questions">Questions</a><a href="#start">Send an episode</a></header>
+<div class="top">
+<div><h1>Send one episode. Get everything you need to promote it.</h1>
+<p class="lead">Transcript, show notes, newsletter, LinkedIn post, captions and vertical clips, written in your voice and delivered in one folder. Every quote is checked word for word.</p>
+<div class="act"><a class="btn" href="#start">Send an episode</a><a href="#sample">See a full sample pack</a></div></div>
+<div class="desk"><div class="sheet">
+<p><time>2:20</time><span>Plenty of people listening can't just close their best day.</span></p>
+<p><time>2:25</time><span>No, and I am not telling them to. <mark>I am telling them to weigh the bin.</mark></span></p>
+<p><time>2:29</time><span><mark>Pick the thing you are proudest of and go and look at what it costs you.</mark></span></p>
+<p><time>2:33</time><span>For me it was Saturday.</span></p>
+<p><time>2:34</time><span>For you it might be your biggest client.</span></p>
+<p><time>2:41</time><span><mark>Being busy felt like being good at my job.</mark></span></p>
+</div><div class="phone"><img src="clips/weigh-the-bin.jpg" width="540" height="960" alt="A vertical clip from the same moment, with captions on screen"></div></div>
+</div></div></div>
+
+<div class="band" id="sample"><div class="in">
+<h2>Read a full sample pack</h2>
+<p class="lead" style="margin-top:16px">This is the pack for a 3½-minute demo episode about a baker who closed on her busiest day.</p>
+<p class="note">The show, the people and the bakery are made up for this demo, and the voices are synthetic.</p>
+<div class="tabs"><div class="list" role="tablist" aria-label="Parts of the pack"><button role="tab" id="t0" aria-controls="p0" aria-selected="true">Show notes</button><button role="tab" id="t1" aria-controls="p1" aria-selected="false">Titles</button><button role="tab" id="t2" aria-controls="p2" aria-selected="false">Chapters</button><button role="tab" id="t3" aria-controls="p3" aria-selected="false">Newsletter</button><button role="tab" id="t4" aria-controls="p4" aria-selected="false">LinkedIn post</button><button role="tab" id="t5" aria-controls="p5" aria-selected="false">Captions</button><button role="tab" id="t6" aria-controls="p6" aria-selected="false">Clip moments</button><button role="tab" id="t7" aria-controls="p7" aria-selected="false">Transcript</button></div><div class="panel"><section role="tabpanel" id="p0" aria-labelledby="t0"><p>Marisol Vega runs a bakery called Second Rise. Last year she closed it on Saturdays, the day with the longest line. She tells Theo Brandt what was in the bins, why she sat on the evidence for a month, and what happened to sales and staff once the sign went up.</p><h3>In this episode</h3><ul><li>Why the busiest day was also the most wasteful one</li><li>The baker who started weighing the waste without being asked</li><li>The swim meet that settled the question</li><li>What the first Saturday looked like from a car across the street</li><li>How ordering ahead brought sales back by the third month</li><li>Why two versions of the same sign got very different reactions</li><li>How the man who weighed the bins came to own part of the bakery</li></ul><h3>Worth quoting</h3><ul><li><mark>“It was our busiest day and our worst day.” (0:31)</mark></li><li><mark>“I would love to tell you I was brave. I was not brave.” (1:03)</mark></li><li><mark>“Being busy felt like being good at my job.” (2:41)</mark></li></ul><h3>Mentioned</h3><ul><li>Second Rise, Marisol's bakery</li><li>Anton, the baker who is now a partner</li></ul></section>
+<section role="tabpanel" id="p1" aria-labelledby="t1"><h3>5 title options</h3><ol><li>The baker who closed on her busiest day</li><li>Why Marisol Vega stopped opening on Saturdays</li><li>41 kilos in the bin: what one busy day really cost</li><li>Weigh the bin: a better way to judge your best day</li><li>How a bakery lost its Saturdays and kept its staff</li></ol></section>
+<section role="tabpanel" id="p2" aria-labelledby="t2"><h3>Chapters</h3><dl><dt>0:00</dt><dd>The bakery that closed on Saturdays</dd><dt>0:41</dt><dd>41 kilos in the bin</dd><dt>1:11</dt><dd>The swim meet</dd><dt>1:21</dt><dd>The first closed Saturday</dd><dt>2:02</dt><dd>The staff stopped leaving</dd><dt>2:20</dt><dd>Weigh the bin</dd><dt>2:47</dt><dd>A better sign</dd><dt>3:13</dt><dd>Anton becomes a partner</dd></dl></section>
+<section role="tabpanel" id="p3" aria-labelledby="t3"><h3>She closed on her busiest day</h3><p style='color:var(--soft)'>And threw away 35 fewer kilos of bread each week.</p><p>Every Saturday there was a line out the door at Second Rise. Marisol Vega was so proud of it that she never looked in the bins behind the shop.</p><p>One of her bakers did. Anton started weighing the waste, and nobody had asked him to. After six weeks he put a piece of paper on her desk. The bakery was throwing out 41 kilos of bread every Saturday.</p><p>You might expect the next part to be about a bold decision. It isn't. <mark>“I put it in a drawer for a month,” (1:01)</mark> she told us. What moved her was missing her daughter's swim meet. She came home, opened the drawer, and that was the whole strategy meeting.</p><p>So she closed on Saturdays. Sales dropped 18% in the first month. By the third month they were level, and by the sixth they were ahead, because customers had started ordering on Thursday for the weekend. The waste fell to about 6 kilos.</p><p>Then came the part she hadn't expected: her bakers stopped quitting.</p><p>She isn't telling anyone else to close on their best day. Her advice is smaller and harder: <mark>“Pick the thing you are proudest of and go and look at what it costs you.” (2:29)</mark></p><p><strong>Try it this week.</strong> Name the part of your work you'd brag about first. Then find the one number that shows what it costs, in hours, in waste or in people. Write it on a piece of paper. Try not to put it in a drawer.</p><p>Listen to the full episode wherever you get your podcasts.</p></section>
+<section role="tabpanel" id="p4" aria-labelledby="t4"><h3>LinkedIn post</h3><p>Marisol Vega's bakery had a line out the door every Saturday. So she closed on Saturdays.</p><p>Her accountant asked her to repeat it, because he thought the phone had cut out.</p><p>What he hadn't seen was the bin. One of her bakers had started weighing the waste, and it came to 41 kilos every Saturday. That is a whole shift of work, baked and thrown away.</p><p>Closing hurt at first. Sales dropped 18% in the first month. By the third month they were level. By the sixth they were ahead, because people had started ordering on Thursday for the weekend.</p><p>And her staff stopped quitting.</p><p>The line I keep coming back to: <mark>“Being busy felt like being good at my job.” (2:41)</mark></p><p>She isn't telling anyone to close on their best day. She's telling them to look at what it costs.</p><p>What would you find if you weighed the bin?</p><p>Full conversation on The Side Door.</p></section>
+<section role="tabpanel" id="p5" aria-labelledby="t5"><h3>5 short captions</h3><ol><li>She closed her bakery on its busiest day. Six months later, sales were ahead.</li><li><mark>“I was so proud of the line out the door that I never looked in the bins behind the shop.” (0:36)</mark></li><li>The evidence was in a drawer for a month. A missed swim meet got it out.</li><li>Same news, two signs. One got angry knocks on the window. The other got thank-yous.</li><li><mark>“Go and weigh something.” (3:33)</mark> The best business advice we heard this week.</li></ol></section>
+<section role="tabpanel" id="p6" aria-labelledby="t6"><h3>8 suggested moments</h3><dl><dt>2:20</dt><dd><strong>Weigh the bin</strong>, to 2:47. It opens with the objection every listener is already thinking, then answers it with one instruction they can use today. It ends on the clearest idea in the episode.</dd><dt>1:01</dt><dd><strong>The whole strategy meeting</strong>, to 1:21. She admits she hid the evidence, which is disarming in a business story. The swim meet turns it, and the last line works as a punchline.</dd><dt>0:43</dt><dd><strong>41 kilos every Saturday</strong>, to 0:58. One specific number carries the story. It needs no setup, because the clip explains who weighed the waste and what it meant.</dd><dt>2:56</dt><dd><strong>Two signs, same news</strong>, to 3:13. A before and after that viewers can copy for their own shop. The second sign is read out in full, so the lesson is easy to screenshot.</dd><dt>0:19</dt><dd><strong>You closed on Saturdays</strong>, to 0:41. The accountant line gets a laugh in the first few seconds. Then the contrast between the line outside and the bins behind sets up the problem.</dd><dt>1:59</dt><dd><strong>Nobody has left</strong>, to 2:14. It pairs the expected result, less waste, with one nobody predicted. Anyone who hires will stop for the staffing numbers.</dd><dt>1:22</dt><dd><strong>Watching from the car</strong>, to 1:40. A scene viewers can picture: the owner across the street, watching a man knock on her window. It ends on an open question that leads to the full episode.</dd><dt>1:40</dt><dd><strong>Down 18%, then ahead</strong>, to 1:58. The whole recovery in under 20 seconds, with the reason it worked. A good fit for viewers who want the numbers.</dd></dl></section>
+<section role="tabpanel" id="p7" aria-labelledby="t7"><h3>Transcript</h3><dl><dt>0:00</dt><dd>Welcome to The Side Door, the show about small businesses and the odd decisions behind them.</dd><dt>0:06</dt><dd>I'm Theo Brandt.</dd><dt>0:08</dt><dd>My guest today is Marisol Vega, who runs a bakery called Second Rise, and who did something last year that every other baker told her not to do.</dd><dt>0:19</dt><dd>Marisol, you closed on Saturdays.</dd><dt>0:22</dt><dd>I closed on Saturdays.</dd><dt>0:24</dt><dd>My accountant asked me to repeat it, because he thought the phone had cut out.</dd><dt>0:29</dt><dd>Saturday was your busiest day.</dd><dt>0:31</dt><dd>It was our busiest day and our worst day.</dd><dt>0:33</dt><dd>We sold the most bread and we threw away the most bread.</dd><dt>0:36</dt><dd>I was so proud of the line out the door that I never looked in the bins behind the shop.</dd><dt>0:41</dt><dd>So what made you look?</dd><dt>0:43</dt><dd>One of my bakers, Anton, started weighing the waste.</dd><dt>0:47</dt><dd>Nobody asked him to.</dd><dt>0:48</dt><dd>After six weeks he put a piece of paper on my desk, and it said we were throwing out forty-one kilos every Saturday.</dd><dt>0:55</dt><dd>That is a whole person's shift, baked and binned.</dd><dt>0:58</dt><dd>What did you do with that piece of paper?</dd><dt>1:01</dt><dd>I put it in a drawer for a month.</dd><dt>1:03</dt><dd>I would love to tell you I was brave.</dd><dt>1:05</dt><dd>I was not brave.</dd><dt>1:07</dt><dd>I was annoyed at Anton.</dd><dt>1:08</dt><dd>I love that you admit that.</dd><dt>1:11</dt><dd>What changed?</dd><dt>1:12</dt><dd>My daughter had a swim meet on a Saturday.</dd><dt>1:15</dt><dd>And I missed it.</dd><dt>1:16</dt><dd>And I came home and I opened the drawer.</dd><dt>1:19</dt><dd>That was the whole strategy meeting.</dd><dt>1:21</dt><dd>Okay.</dd><dt>1:22</dt><dd>So walk me through the first Saturday you were closed.</dd><dt>1:26</dt><dd>I sat in my car across the street and I watched people walk up and read the sign.</dd><dt>1:31</dt><dd>Some of them were angry.</dd><dt>1:33</dt><dd>One man knocked on the window for a full minute, and I thought, well, that is it, I have killed the business.</dd><dt>1:39</dt><dd>And had you?</dd><dt>1:40</dt><dd>The first month.</dd><dt>1:42</dt><dd>Sales dropped 18%.</dd><dt>1:44</dt><dd>By the third month we were level.</dd><dt>1:46</dt><dd>By the sixth month we were ahead, because people started ordering on Thursday for the weekend, and when you order ahead, we bake exactly what you order.</dd><dt>1:55</dt><dd>So the waste went away.</dd><dt>1:58</dt><dd>Most of it.</dd><dt>1:59</dt><dd>We went from 41 kilos to about 6.</dd><dt>2:02</dt><dd>And here is the part I did not expect.</dd><dt>2:04</dt><dd>My staff stopped quitting.</dd><dt>2:06</dt><dd>In 4 years I had never kept a baker longer than 14 months.</dd><dt>2:10</dt><dd>Since we closed Saturdays.</dd><dt>2:12</dt><dd>Nobody has left.</dd><dt>2:14</dt><dd><mark>[unclear]</mark> Let me push on that.</dd><dt>2:20</dt><dd>Plenty of people listening can't just close their best day.</dd><dt>2:25</dt><dd>No, and I am not telling them to.</dd><dt>2:28</dt><dd>I am telling them to weigh the bin.</dd><dt>2:29</dt><dd>Pick the thing you are proudest of and go and look at what it costs you.</dd><dt>2:33</dt><dd>For me it was Saturday.</dd><dt>2:34</dt><dd>For you it might be your biggest client.</dd><dt>2:37</dt><dd>That's going to sting for a few people.</dd><dt>2:40</dt><dd>It stung for me.</dd><dt>2:41</dt><dd>Being busy felt like being good at my job.</dd><dt>2:44</dt><dd>It took a piece of paper to show me those were two different things.</dd><dt>2:47</dt><dd>If you could go back to the week before you closed, what would you tell yourself?</dd><dt>2:53</dt><dd>I would say, tell your customers the truth.</dd><dt>2:56</dt><dd>Our first sign just said closed.</dd><dt>2:58</dt><dd>The second sign said, We are closed on Saturdays so our bakers can have a weekend.</dd><dt>3:03</dt><dd>Order by Thursday and we will bake it for you.</dd><dt>3:06</dt><dd>Same news.</dd><dt>3:07</dt><dd>And people started thanking us.</dd><dt>3:09</dt><dd>The sign did more than any advert I ever paid for.</dd><dt>3:13</dt><dd>What's next for Second Rise?</dd><dt>3:16</dt><dd>Anton is a partner now.</dd><dt>3:18</dt><dd>He owns ten percent. The man who weighed the bins should own some of the bakery, and he has started weighing the flour deliveries.</dd><dt>3:24</dt><dd>So our suppliers are very nervous.</dd><dt>3:28</dt><dd>Marisol Vega, thank you for coming in through the side door.</dd><dt>3:31</dt><dd>Thank you.</dd><dt>3:33</dt><dd>Go and weigh something.</dd></dl></section>
+</div></div>
+</div></div>
+
+<div class="band dark"><div class="in">
+<h2>Clips that make sense on their own</h2>
+<p class="lead" style="margin-top:16px">You get 8 suggested moments, each with start and end times and the reason it should work. The ones you approve are cut for vertical video with captions burned in.</p>
+<div class="clips"><div><video src="clips/weigh-the-bin.mp4" poster="clips/weigh-the-bin.jpg" controls playsinline preload="none" aria-label="Sample clip: Weigh the bin"></video><h3>Weigh the bin</h3><p>2:20 to 2:47. It opens with the objection every listener is already thinking, then answers it with one instruction they can use today. It ends on the clearest idea in the episode.</p></div>
+<div><video src="clips/strategy-meeting.mp4" poster="clips/strategy-meeting.jpg" controls playsinline preload="none" aria-label="Sample clip: The whole strategy meeting"></video><h3>The whole strategy meeting</h3><p>1:01 to 1:21. She admits she hid the evidence, which is disarming in a business story. The swim meet turns it, and the last line works as a punchline.</p></div>
+<div><video src="clips/two-signs.mp4" poster="clips/two-signs.jpg" controls playsinline preload="none" aria-label="Sample clip: Two signs, same news"></video><h3>Two signs, same news</h3><p>2:56 to 3:13. A before and after that viewers can copy for their own shop. The second sign is read out in full, so the lesson is easy to screenshot.</p></div>
+</div>
+<p class="note" style="margin-top:28px">Audio-only show? The middle clip was made without any video.</p>
+</div></div>
+
+<div class="band rules"><div class="in split">
+<div><h2>Quotes your guests really said</h2><p class="lead" style="margin-top:18px">A made-up quote can cost you a guest, so quotes get the strictest checks in the pack.</p>
+<div class="sheet" style="margin-top:30px"><p><time>2:12</time><span>Nobody has left.</span></p><p><time>2:14</time><span><mark>[unclear]</mark> Let me push on that.</span></p></div>
+<p class="note">From the sample transcript. Noise covered a sentence here, so it's marked instead of guessed.</p></div>
+<div><div class="item"><h3>Exact words</h3><p>Every quotation is compared with the transcript. If one word is different, the pack can't be exported until it's fixed.</p></div>
+<div class="item"><h3>A timestamp on every quote</h3><p>You or your guest can jump to the moment and hear it said.</p></div>
+<div class="item"><h3>Unclear audio is flagged</h3><p>Two speech models listen to your episode. Where they disagree, a person checks. Where nobody can tell, the transcript says so.</p></div></div>
+</div></div>
+
+<div class="band"><div class="in"><h2>How it works</h2>
+<ol class="steps"><li><h3>You send an episode</h3><p>Share a link to the audio or video, and tell us how your show sounds. We save your tone and style for next time.</p></li>
+<li><h3>We make and review the pack</h3><p>Software does the first draft. A person checks the transcript, edits the writing and picks through the clip moments.</p></li>
+<li><h3>You approve the clips</h3><p>Choose the moments you like. We cut those and send one tidy folder, ready to publish.</p></li></ol>
+</div></div>
+
+<!-- PRICING PLACEHOLDERS: replace each $00, the plan names and what's included. -->
+<div class="band" id="pricing" style="padding-top:0"><div class="in"><h2>Pricing</h2>
+<div class="plans">
+<div><h3>One episode</h3><p class="price">$00</p><p>per episode</p><ul><li>The full written pack</li><li>8 suggested moments</li><li>3 finished clips</li></ul><a class="btn" href="#start" data-plan="One episode">Start with one</a></div>
+<div><h3>Every episode</h3><p class="price">$00</p><p>per month, up to 4 episodes</p><ul><li>The full written pack</li><li>8 suggested moments per episode</li><li>5 finished clips per episode</li><li>Your saved tone and style</li></ul><a class="btn" href="#start" data-plan="Every episode">Choose monthly</a></div>
+<div><h3>Several shows</h3><p class="price">$00</p><p>per month, up to 12 episodes</p><ul><li>Everything in the monthly plan</li><li>8 finished clips per episode</li><li>Separate settings for each show</li></ul><a class="btn" href="#start" data-plan="Several shows">Talk about your shows</a></div>
+</div></div></div>
+
+<div class="band" id="questions" style="padding-top:0"><div class="in split"><h2>Questions podcasters ask</h2><div>
+<details open><summary>Do you use AI?</summary><p>Yes, for the first draft. Speech software makes the transcript and Claude, an AI model made by Anthropic, drafts the writing and suggests clips. A person reviews all of it before you see it.</p></details>
+<details><summary>Where does my recording go?</summary><p>It's processed on our own computer. The transcript text is sent to Anthropic to draft the writing. The recording isn't.</p></details>
+<details><summary>What if my show is audio only?</summary><p>That works. Clips get a moving waveform, your show's name and captions, in your colors.</p></details>
+<details><summary>What do I need before I send an episode?</summary><p>Permission to use the recording, including from your guests. We ask you to confirm that every time.</p></details>
+</div></div></div>
+
+<div class="band hero" id="start" style="padding-top:clamp(52px,7vw,100px)"><div class="in split">
+<div><h2>Send us an episode</h2><p class="lead" style="margin-top:18px">Tell us about the show and share a link to one episode. The more you say about how you sound, the closer the first draft gets.</p></div>
+<form id="intake">
+<label class="half">Your name<input name="name" id="f-name" autocomplete="name" required></label>
+<label class="half">Email<input name="email" id="f-email" type="email" autocomplete="email" required></label>
+<label class="half">Podcast name<input name="podcast" id="f-podcast" required></label>
+<label class="half">Plan<select name="plan" id="f-plan"><option>Not sure yet</option><option>One episode</option><option>Every episode</option><option>Several shows</option></select></label>
+<label>Link to the episode file<small>Google Drive, Dropbox or WeTransfer all work. Check that anyone with the link can download it.</small><input name="episode_link" id="f-link" type="url" placeholder="https://" required></label>
+<label>Host and guest names<small>Spelled the way they should appear.</small><input name="speakers" id="f-speakers" required></label>
+<label>How does your show sound?<small>A few words, or a link to a newsletter or post you like.</small><textarea name="tone" id="f-tone"></textarea></label>
+<label>Anything to avoid?<small>Topics, words, or parts of the episode to leave out.</small><textarea name="avoid" id="f-avoid"></textarea></label>
+<label class="tick"><input type="checkbox" name="permission" id="f-permission" value="Confirmed" required><span>I have permission to use this recording, including from everyone who speaks in it.</span></label>
+<label class="trap" aria-hidden="true">Leave this empty<input name="_gotcha" tabindex="-1" autocomplete="off"></label>
+<div><button class="btn" id="send">Send my episode</button></div>
+<div id="result" role="status" hidden></div>
+</form></div></div>
+<footer><div class="in">Podpack. Content packs for podcasters.</div></footer>
+
+<script>
+{
+  // ===== SET THIS UP BEFORE YOU PUBLISH =====
+  // Paste the address your form service gives you (Formspree, Basin and similar all work).
+  // While it's empty, the form can't send anything and says so.
+  const FORM_ENDPOINT = "";
+
+  const tabs = [...document.querySelectorAll("[role=tab]")], panels = [...document.querySelectorAll("[role=tabpanel]")];
+  const show = i => { tabs.forEach((t, j) => { t.ariaSelected = String(i === j); t.tabIndex = i === j ? 0 : -1; }); panels.forEach((p, j) => p.hidden = i !== j); };
+  tabs.forEach((t, i) => { t.onclick = () => show(i); t.onkeydown = e => { const d = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key]; if (d) { e.preventDefault(); const n = (i + d + tabs.length) % tabs.length; show(n); tabs[n].focus(); } }; });
+  show(0);
+  const videos = document.querySelectorAll("video");
+  videos.forEach(v => v.onplay = () => videos.forEach(o => o !== v && o.pause()));
+  document.querySelectorAll("[data-plan]").forEach(a => a.addEventListener("click", () => document.getElementById("f-plan").value = a.dataset.plan));
+
+  const form = document.getElementById("intake"), result = document.getElementById("result"), send = document.getElementById("send");
+  const say = (text, answers) => {
+    result.replaceChildren(text); result.hidden = false;
+    if (!answers) return;
+    const pre = document.createElement("pre"), b = document.createElement("button");
+    pre.textContent = answers; b.type = "button"; b.className = "btn"; b.textContent = "Copy my answers";
+    b.onclick = async () => { try { await navigator.clipboard.writeText(answers); b.textContent = "Copied"; } catch { getSelection().selectAllChildren(pre); } };
+    result.append(pre, b);
+  };
+  form.onsubmit = async e => {
+    e.preventDefault();
+    const data = new FormData(form), answers = [...data].filter(([k]) => k !== "_gotcha").map(([k, v]) => `${k.replace("_", " ")}: ${v || "(blank)"}`).join("\n");
+    if (!FORM_ENDPOINT) return say("This form isn't connected yet, so nothing was sent. Your answers are here to copy.", answers);
+    send.disabled = true; send.textContent = "Sending…";
+    try {
+      const r = await fetch(FORM_ENDPOINT, { method: "POST", body: data, headers: { Accept: "application/json" } });
+      if (!r.ok) throw new Error(r.status);
+      form.reset(); say("Got it. We'll reply by email.");
+    } catch { say("That didn't send. Try again, or copy your answers and email them to us.", answers); }
+    send.disabled = false; send.textContent = "Send my episode";
+  };
+}
+</script>
+</body>
+</html>
