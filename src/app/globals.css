@@ -9,7 +9,7 @@
   --muted: #5b5b61;
   --card: #ffffff;
   --line: rgb(12 12 13 / 0.1);
-  --accent: #e2461a;
+  --accent: #1f5fe0;
   --accent-fg: #ffffff;
   color-scheme: light;
 }
@@ -20,7 +20,7 @@
   --muted: #9d9da6;
   --card: #111114;
   --line: rgb(244 244 242 / 0.09);
-  --accent: #ff6a3d;
+  --accent: #4f8cff;
   --accent-fg: #0c0c0d;
   color-scheme: dark;
 }

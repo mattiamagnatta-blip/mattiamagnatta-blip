@@ -18,7 +18,7 @@ export default function OpengraphImage() {
           padding: 80,
           background: "#08080a",
           backgroundImage:
-            "radial-gradient(circle at 85% 10%, rgba(255,106,61,0.35), transparent 45%)",
+            "radial-gradient(circle at 85% 10%, rgba(79,140,255,0.35), transparent 45%)",
           color: "#f4f4f2",
         }}
       >
@@ -31,8 +31,8 @@ export default function OpengraphImage() {
               width: 72,
               height: 72,
               borderRadius: 18,
-              border: "2px solid rgba(255,106,61,0.6)",
-              color: "#ff6a3d",
+              border: "2px solid rgba(79,140,255,0.6)",
+              color: "#4f8cff",
               fontSize: 34,
               fontWeight: 800,
             }}
@@ -51,7 +51,7 @@ export default function OpengraphImage() {
             {site.tagline}
           </div>
         </div>
-        <div style={{ display: "flex", gap: 16, fontSize: 24, color: "#ff6a3d" }}>
+        <div style={{ display: "flex", gap: 16, fontSize: 24, color: "#4f8cff" }}>
           AI · Entrepreneurship · Policy · Education
         </div>
       </div>
