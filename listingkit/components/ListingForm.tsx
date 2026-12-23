@@ -14,26 +14,33 @@ const EMPTY = {
 type Values = typeof EMPTY;
 type Key = keyof Values;
 
-const SAMPLE: Values = {
-  address: SAMPLE_FACTS.address, price: String(SAMPLE_FACTS.price), beds: String(SAMPLE_FACTS.beds),
-  baths: String(SAMPLE_FACTS.baths), sqft: String(SAMPLE_FACTS.sqft), features: SAMPLE_FACTS.features,
-  ...SAMPLE_FACTS.openHouse!, ...SAMPLE_AGENT,
-};
+const fromSaved = ({ facts, agent }: { facts: Facts; agent: Agent }): Values => ({
+  address: facts.address, price: String(facts.price), beds: String(facts.beds),
+  baths: String(facts.baths), sqft: String(facts.sqft), features: facts.features,
+  ...(facts.openHouse ?? { date: "", start: "", end: "" }), ...agent,
+});
+
+const SAMPLE = fromSaved({ facts: SAMPLE_FACTS, agent: SAMPLE_AGENT });
 
 const toNumber = (s: string) => (s.trim() === "" ? NaN : Number(s.replace(/[$,\s]/g, "")));
 
 type Props = {
+  initial?: { facts: Facts; agent: Agent };
+  photoLoad: "ready" | "loading" | "failed";
+  /** null until the listing has been saved */
+  rewritesLeft: number | null;
   photos: Photo[];
   onPhotos: (update: (p: Photo[]) => Photo[]) => void;
   busy: boolean;
   onSubmit: (facts: Facts, agent: Agent) => void;
 };
 
-export function ListingForm({ photos, onPhotos, busy, onSubmit }: Props) {
-  const [v, setV] = useState(EMPTY);
+export function ListingForm({ initial, photos, onPhotos, photoLoad, busy, onSubmit, rewritesLeft }: Props) {
+  const [v, setV] = useState(() => (initial ? fromSaved(initial) : EMPTY));
   const [errors, setErrors] = useState<Partial<Record<Key, string>>>({});
   const [photoError, setPhotoError] = useState("");
 
+  const isSaved = rewritesLeft !== null;
   const field = (key: Key) => ({
     id: key,
     className: "field",
@@ -89,10 +96,12 @@ export function ListingForm({ photos, onPhotos, busy, onSubmit }: Props) {
     <form onSubmit={submit} noValidate className="space-y-5 rounded-lg border border-line bg-panel p-4 sm:p-5">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <h2 className="font-display text-lg font-bold">Property facts</h2>
-        <button type="button" className="btn btn-quiet" onClick={() => { setV(SAMPLE); setErrors({}); }}>Fill with a sample home</button>
+        {!isSaved && <button type="button" className="btn btn-quiet" onClick={() => { setV(SAMPLE); setErrors({}); }}>Fill with a sample home</button>}
       </div>
 
-      <div>{label("address", "Address")}<input {...field("address")} autoComplete="off" />{error("address")}</div>
+      <div>{label("address", "Address")}<input {...field("address")} autoComplete="off" readOnly={isSaved} />{error("address")}
+        {isSaved && <p className="mt-1 text-sm text-muted">Fixed for a saved listing. You can still edit it on the flyer.</p>}
+      </div>
       <div className="grid grid-cols-2 gap-3">
         <div>{label("price", "Price")}<input {...field("price")} inputMode="numeric" placeholder="$" />{error("price")}</div>
         <div>{label("sqft", "Square feet")}<input {...field("sqft")} inputMode="numeric" />{error("sqft")}</div>
@@ -109,12 +118,14 @@ export function ListingForm({ photos, onPhotos, busy, onSubmit }: Props) {
 
       <fieldset>
         <legend className="text-sm font-semibold">Photos <span className="font-normal text-muted">Up to {MAX_PHOTOS}</span></legend>
-        <p className="mb-2 text-sm text-muted">Used on the flyer. They stay in your browser, and only the labels you type go to the AI.</p>
+        <p className="mb-2 text-sm text-muted">Used on the flyer. Only the labels you type go to the AI, never the photos.</p>
         <input
-          type="file" accept="image/*" multiple aria-label="Add photos"
+          type="file" disabled={photoLoad !== "ready"} accept="image/*" multiple aria-label="Add photos"
           className="block w-full text-sm file:mr-3 file:min-h-11 file:cursor-pointer file:rounded-md file:border file:border-solid file:border-line file:bg-white file:px-4 file:font-semibold file:text-brand"
           onChange={(e) => { void addPhotos([...(e.target.files ?? [])]); e.target.value = ""; }}
         />
+        {photoLoad === "loading" && <p className="mt-2 text-sm text-muted">Loading your photos…</p>}
+        {photoLoad === "failed" && <p role="alert" className="mt-2 text-sm text-stop">Your saved photos couldn&apos;t be loaded. Refresh the page to try again.</p>}
         {photoError && <p role="alert" className="mt-2 text-sm text-stop">{photoError}</p>}
         <ul className="mt-3 space-y-3">
           {photos.map((p, i) => (
@@ -158,7 +169,14 @@ export function ListingForm({ photos, onPhotos, busy, onSubmit }: Props) {
         </div>
       </fieldset>
 
-      <button type="submit" className="btn btn-primary w-full text-base" disabled={busy}>{busy ? "Writing…" : "Create listing kit"}</button>
+      <button type="submit" className="btn btn-primary w-full text-base" disabled={busy || rewritesLeft === 0}>
+        {busy ? "Writing…" : isSaved ? "Write it again" : "Create listing kit"}
+      </button>
+      {isSaved && (
+        <p className="text-sm text-muted">
+          {rewritesLeft === 0 ? "You've used every rewrite for this listing. You can still edit everything by hand." : `Changes to these facts take effect when you write it again. ${rewritesLeft} ${rewritesLeft === 1 ? "rewrite" : "rewrites"} left.`}
+        </p>
+      )}
     </form>
   );
 }

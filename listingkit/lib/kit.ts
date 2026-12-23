@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { type Agent, type Facts, formatOpenHouse, formatPrice, formatStats } from "./listing";
+import { type Agent, type Facts, MAX_PHOTOS, formatOpenHouse, formatPrice, formatStats } from "./listing";
 
 const scene = z.object({
   shot: z.string().describe("What to film"),
@@ -37,20 +37,30 @@ export const modelOutputSchema = z.object({
 });
 export type ModelOutput = z.infer<typeof modelOutputSchema>;
 
-export type Flyer = {
-  headline: string; address: string; price: string; stats: string; blurb: string;
-  bullets: string; openHouse: string; contact: string; footer: string;
-};
+const text = z.string().max(10_000);
+
+const flyerSchema = z.object({
+  headline: text, address: text, price: text, stats: text, blurb: text,
+  bullets: text, openHouse: text, contact: text, footer: text,
+});
+export type Flyer = z.infer<typeof flyerSchema>;
 
 /** The editable kit. Every value is plain text the agent can change. */
-export type Kit = {
-  mls: { short: string; medium: string; long: string };
-  captions: string[];
-  email: { subject: string; body: string };
-  flyer: Flyer;
-  video: string;
-  leftOut: { phrase: string; reason: string }[];
-};
+export const kitSchema = z.object({
+  mls: z.object({ short: text, medium: text, long: text }),
+  captions: z.array(text).length(5),
+  email: z.object({ subject: text, body: text }),
+  flyer: flyerSchema,
+  video: text,
+  leftOut: z.array(z.object({ phrase: text, reason: text })).max(50),
+});
+export type Kit = z.infer<typeof kitSchema>;
+
+/** Photo files live in storage at <user>/<listing>/<slot>.jpg. This is their order and labels. */
+export const savedPhotosSchema = z
+  .array(z.object({ slot: z.number().int().min(0).max(MAX_PHOTOS - 1), label: z.string().max(60) }))
+  .max(MAX_PHOTOS);
+export type SavedPhoto = z.infer<typeof savedPhotosSchema>[number];
 
 const SCENE_SECONDS = 5; // 6 scenes x 5 seconds = 30 seconds
 const stamp = (s: number) => `0:${String(s).padStart(2, "0")}`;
@@ -85,6 +95,6 @@ export function buildKit(out: ModelOutput, facts: Facts, agent: Agent): Kit {
         ].join("\n"),
       )
       .join("\n\n"),
-    leftOut: out.left_out,
+    leftOut: out.left_out.slice(0, 50),
   };
 }

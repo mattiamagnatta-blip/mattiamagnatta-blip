@@ -7,7 +7,7 @@ const heading = Bitter({ subsets: ["latin"], variable: "--font-heading" });
 const body = Public_Sans({ subsets: ["latin"], variable: "--font-body" });
 
 export const metadata: Metadata = {
-  title: `${APP_NAME}: listing copy from the facts you enter`,
+  title: { default: `${APP_NAME}: listing copy from the facts you enter`, template: `%s | ${APP_NAME}` },
   description: "Turn one property's facts into MLS descriptions, captions, an email, a flyer and a video script.",
 };
 

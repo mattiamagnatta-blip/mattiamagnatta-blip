@@ -14,7 +14,8 @@ const PRICES: Record<string, { input: number; output: number }> = {
 };
 
 export class GenerateError extends Error {
-  constructor(message: string, readonly status: number) {
+  /** costUsd is what the failed attempt cost, or null if that is unknown. */
+  constructor(message: string, readonly status: number, readonly costUsd: number | null = 0) {
     super(message);
   }
 }
@@ -41,7 +42,8 @@ export async function generate(facts: Facts): Promise<GenerateResult> {
     throw new GenerateError("No Claude API key is set. Add ANTHROPIC_API_KEY to .env.local and restart the server.", 503);
   }
   const model = process.env.ANTHROPIC_MODEL || DEFAULT_MODEL;
-  const client = new Anthropic({ apiKey, timeout: 100_000, maxRetries: 1 });
+  // No automatic retries: a retried timeout could be billed twice but counted once.
+  const client = new Anthropic({ apiKey, timeout: 100_000, maxRetries: 0 });
 
   try {
     const res = await client.beta.messages.create({
@@ -55,7 +57,9 @@ export async function generate(facts: Facts): Promise<GenerateResult> {
       fallbacks: "default",
     });
 
-    const price = PRICES[res.model];
+    // If a fallback model also ran, one model's rate isn't the full cost, so leave it unknown.
+    const usedFallback = res.content.some((b) => b.type === "fallback") || (res.usage.iterations ?? []).some((i) => i.type === "fallback_message");
+    const price = usedFallback ? undefined : PRICES[res.model];
     const usage = {
       model: res.model,
       inputTokens: res.usage.input_tokens,
@@ -67,10 +71,10 @@ export async function generate(facts: Facts): Promise<GenerateResult> {
     console.info("[generate]", JSON.stringify({ ...usage, stop: res.stop_reason }));
 
     if (res.stop_reason === "refusal") {
-      throw new GenerateError("Claude declined to write this listing. Check the features for unusual wording and try again.", 422);
+      throw new GenerateError("Claude declined to write this listing. Check the features for unusual wording and try again.", 422, usage.costUsd);
     }
     const output = res.stop_reason === "end_turn" ? parseOutput(res.content) : null;
-    if (!output) throw new GenerateError("The response came back incomplete. Please try again.", 502);
+    if (!output) throw new GenerateError("The response came back incomplete. Please try again.", 502, usage.costUsd);
     return { output, usage };
   } catch (err) {
     if (err instanceof GenerateError) throw err;
@@ -82,11 +86,11 @@ export async function generate(facts: Facts): Promise<GenerateResult> {
       throw new GenerateError("Claude is receiving too many requests. Wait a minute and try again.", 503);
     }
     if (err instanceof Anthropic.APIConnectionError) {
-      throw new GenerateError("Couldn't reach Claude in time. Please try again.", 504);
+      throw new GenerateError("Couldn't reach Claude in time. Please try again.", 504, null);
     }
     if (err instanceof Anthropic.BadRequestError || err instanceof Anthropic.PermissionDeniedError) {
       throw new GenerateError("Claude rejected the request. This is usually account credit or model access. The server log has details.", 502);
     }
-    throw new GenerateError("Something went wrong while writing the listing. Please try again.", 502);
+    throw new GenerateError("Something went wrong while writing the listing. Please try again.", 502, err instanceof Anthropic.APIError ? 0 : null);
   }
 }

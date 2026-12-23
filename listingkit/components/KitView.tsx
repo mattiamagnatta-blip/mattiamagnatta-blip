@@ -3,7 +3,6 @@
 import { useState } from "react";
 import { type Flag, checkOutput } from "@/lib/checks";
 import { downloadText, slugify } from "@/lib/download";
-import type { GenerateResult } from "@/lib/generate";
 import type { Kit } from "@/lib/kit";
 import type { Facts } from "@/lib/listing";
 import { FlyerEditor } from "./FlyerEditor";
@@ -19,7 +18,7 @@ type Props = {
   /** Agent contact details, so a phone number isn't flagged as an unknown number. */
   known: string;
   photos: string[];
-  usage: GenerateResult["usage"] | null;
+  note: string;
 };
 
 const words = (s: string) => s.split(/\s+/).filter(Boolean).length;
@@ -36,7 +35,7 @@ function allText(kit: Kit) {
   ].map(([title, body]) => `=== ${title} ===\n${body}`).join("\n\n");
 }
 
-export function KitView({ kit, onChange, facts, known, photos, usage }: Props) {
+export function KitView({ kit, onChange, facts, known, photos, note }: Props) {
   const [tab, setTab] = useState<Tab>("MLS");
   const slug = slugify(facts.address);
   const check = (text: string) => checkOutput(text, facts, known);
@@ -136,11 +135,7 @@ export function KitView({ kit, onChange, facts, known, photos, usage }: Props) {
         />
       )}
 
-      <p className="text-sm text-muted">
-        {usage
-          ? `Test info: ${usage.costUsd === null ? "cost unknown" : `$${usage.costUsd.toFixed(3)}`}, ${usage.inputTokens.toLocaleString("en-US")} tokens in, ${usage.outputTokens.toLocaleString("en-US")} out, ${usage.model}.`
-          : "Sample for a fictional home, written in advance. No API call was made."}
-      </p>
+      {note && <p className="text-sm text-muted">{note}</p>}
     </>
   );
 }

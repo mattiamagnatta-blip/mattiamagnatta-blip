@@ -1,21 +1,27 @@
+import type { Metadata } from "next";
 import { Generator } from "@/components/Generator";
-import { APP_NAME } from "@/lib/brand";
+import { Header } from "@/components/Header";
+import { appMode } from "@/lib/config";
+import { requireUser } from "@/lib/supabase/server";
 
-export default function CreatePage() {
+export const metadata: Metadata = { title: "New listing" };
+export const dynamic = "force-dynamic";
+
+export default async function CreatePage() {
+  const local = appMode() === "local";
+  const user = local ? null : await requireUser("/create");
   return (
     <>
-      <header className="bg-brand-dark text-white">
-        <div className="mx-auto flex max-w-7xl items-baseline justify-between gap-4 px-4 py-4 sm:px-6">
-          <span className="font-display text-xl font-bold">{APP_NAME}</span>
-          <span className="text-sm text-white/80">Test version</span>
-        </div>
-      </header>
+      <Header />
       <main className="mx-auto max-w-7xl px-4 py-6 sm:px-6 sm:py-8">
+        {local && (
+          <p className="mb-6 rounded-lg bg-brand-soft p-4 text-sm">
+            <strong>Local test mode.</strong> Accounts aren&apos;t set up, so nothing is saved and no limits apply. This mode only works on your own computer.
+          </p>
+        )}
         <h1 className="font-display text-2xl font-bold sm:text-3xl">New listing</h1>
-        <p className="mt-1 mb-6 max-w-prose text-muted">
-          Enter what you know to be true. The copy uses only these facts.
-        </p>
-        <Generator />
+        <p className="mt-1 mb-6 max-w-prose text-muted">Enter what you know to be true. The copy uses only these facts.</p>
+        <Generator userId={user?.id ?? null} />
       </main>
     </>
   );
