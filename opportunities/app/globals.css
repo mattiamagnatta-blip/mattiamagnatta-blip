@@ -1,0 +1,29 @@
+@import "tailwindcss";
+
+@theme {
+  --color-paper: #ffffff;
+  --color-wash: #f0f4f8;
+  --color-ink: #13233a;
+  --color-muted: #4d5c70;
+  --color-line: #cfd8e3;
+  --color-link: #1746c4;
+  --color-marker: #ffe45c;
+  --color-bad: #a4241b;
+  --color-good: #17603a;
+  --font-sans: var(--font-schibsted), system-ui, sans-serif;
+}
+
+@layer base {
+  html { color-scheme: light; }
+  body { background: var(--color-paper); color: var(--color-ink); }
+  h1, h2, h3 { text-wrap: balance; }
+  :focus-visible { outline: 3px solid var(--color-link); outline-offset: 2px; }
+  input, select, textarea { font: inherit; }
+}
+
+@layer components {
+  .field { @apply block w-full min-h-11 rounded-md border border-[#8492a6] bg-white px-3 py-2 text-base; }
+  .btn { @apply inline-flex min-h-11 cursor-pointer items-center justify-center rounded-md bg-ink px-5 py-2 font-semibold text-white hover:bg-link disabled:opacity-60; }
+  .btn-quiet { @apply inline-flex min-h-11 cursor-pointer items-center justify-center rounded-md border border-ink bg-white px-4 py-2 font-semibold text-ink hover:bg-wash; }
+  .link { @apply text-link underline underline-offset-2 hover:decoration-2; }
+}
