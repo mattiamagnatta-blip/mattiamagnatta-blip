@@ -31,6 +31,8 @@ export default function AdSlot({ position }: { position: 'top' | 'middle' | 'bot
     } catch {}
   }, [live]);
 
+  // Not set up yet: show nothing on the live site, and a dashed placeholder only in local development.
+  if (!live && process.env.NODE_ENV === 'production') return null;
   if (!live) {
     return (
       <div className="ad-slot" data-ad-position={position} aria-hidden="true">

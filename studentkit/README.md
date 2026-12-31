@@ -20,6 +20,8 @@ npm run build   # writes static site to out/
 | Page titles & meta descriptions | `TOOLS` in `lib/site.ts` |
 | Guides & FAQs (FAQ schema is generated from these) | `app/<tool>/page.tsx` |
 
+Until they're configured, ad slots and the affiliate box render nothing on the live site (ad slots show a dashed placeholder in `npm run dev` only). They appear automatically once you set the AdSense IDs or replace the affiliate `href: '#'`.
+
 ## Structure
 - `app/<tool-slug>/page.tsx` – one page per tool: metadata, guide, FAQs
 - `components/tools/*` – the interactive tools (client components, all logic in-browser)
