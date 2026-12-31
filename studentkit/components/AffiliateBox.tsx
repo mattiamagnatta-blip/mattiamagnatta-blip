@@ -15,6 +15,8 @@ const OFFERS: Record<string, { heading: string; text: string; cta: string; href:
 
 export default function AffiliateBox({ tool }: { tool: string }) {
   const o = OFFERS[tool] || OFFERS.default;
+  // Hidden until a real affiliate link replaces the '#' placeholder.
+  if (!o.href || o.href === '#') return null;
   return (
     <aside className="affiliate" data-affiliate-slot={tool}>
       <span className="affiliate-label">Sponsored · affiliate placeholder</span>
